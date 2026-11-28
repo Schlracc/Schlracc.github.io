@@ -807,6 +807,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 .rgal.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){ .rgal.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .rfig-img.light{background:#f4f5f7}
+.rgal.one{grid-template-columns:minmax(0,560px)}
 .rfig{margin:0;display:flex;flex-direction:column;gap:8px;padding:8px 8px 10px;border:1px solid #060708;border-radius:6px;background:linear-gradient(180deg,#1d2024,#141619);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.45)}
 .rfig-img{aspect-ratio:4/3;overflow:hidden;border:1px solid #000;border-radius:3px;background:#07080a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
 .rfig-img img{width:100%;height:100%;display:block}
@@ -979,6 +980,14 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
           <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-driver.jpg" alt="Applied Motion STR2 step driver" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.6</span>STR2 step driver</figcaption></figure>
           <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-servo.jpg" alt="Feetech FT1117M servo with horn fitted" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.7</span>FT1117M tilt servo with horn</figcaption></figure>
           <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-a4988.jpg" alt="XIAO ESP32-S3 and A4988 stepper driver on a mini breadboard" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.8</span>XIAO with an A4988 for early stepper tests</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="rlog">
+        <header><span class="rv">V4</span><h4>Integrated two-radar unit</h4><span class="chip hot">Design</span></header>
+        <p>The final two-radar version and the planned first fully functional build. The upside-down T radar pair is set into the front face of a single housing, and the turret sits on a pan bearing on top. The TF-Luna and the tilt servo ride on the turret arm above the radars, so everything shares one compact body.</p>
+        <div class="rgal one">
+          <figure class="rfig"><div class="rfig-img fit light"><img src="img/radar/v4-cad.jpg" alt="SOLIDWORKS render of the Eye V4: two radars in an upside-down T on the front of a box housing, with the TF-Luna rangefinder turret on top" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 4.1</span>Eye V4 in SOLIDWORKS</figcaption></figure>
         </div>
       </article>
 
