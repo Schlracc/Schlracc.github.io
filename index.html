@@ -808,6 +808,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 @media (max-width:900px){ .rgal.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .rfig-img.light{background:#f4f5f7}
 .rgal.one{grid-template-columns:minmax(0,560px)}
+.rsteps{margin-top:var(--s-3)}
 .rfig{margin:0;display:flex;flex-direction:column;gap:8px;padding:8px 8px 10px;border:1px solid #060708;border-radius:6px;background:linear-gradient(180deg,#1d2024,#141619);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.45)}
 .rfig-img{aspect-ratio:4/3;overflow:hidden;border:1px solid #000;border-radius:3px;background:#07080a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
 .rfig-img img{width:100%;height:100%;display:block}
@@ -878,8 +879,24 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
         </a>
       </li>
       <li>
-        <a href="#f16">
+        <a href="#larry">
           <span class="no">P-02</span>
+          <span class="t"><strong>Larry</strong><span>Personal assistant ecosystem · starting with a robot arm</span></span>
+          <span class="chip mute">Concept</span>
+          <span class="go" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li>
+        <a href="#f15">
+          <span class="no">P-03</span>
+          <span class="t"><strong>F-15A Eagle wing study</strong><span>SOLIDWORKS · Flow Simulation · Aerodynamics · 3D web simulator</span></span>
+          <span class="chip mute">Planned</span>
+          <span class="go" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li>
+        <a href="#f16">
+          <span class="no">P-04</span>
           <span class="t"><strong>F-16 Fighting Falcon wing study</strong><span>SOLIDWORKS · Flow Simulation · Aerodynamics · 3D web simulator</span></span>
           <span class="chip hot">In progress</span>
           <span class="go" aria-hidden="true">↓</span>
@@ -887,13 +904,13 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       </li>
       <li>
         <a href="#su47">
-          <span class="no">P-03</span>
+          <span class="no">P-05</span>
           <span class="t"><strong>Su-47 Berkut forward-swept wing study</strong><span>SOLIDWORKS · Flow Simulation · Forward-swept aerodynamics</span></span>
           <span class="chip mute">Later project</span>
           <span class="go" aria-hidden="true">↓</span>
         </a>
       </li>
-      <li class="soon"><span class="no">P-04</span><span class="t">Next project to be added</span></li>
+      <li class="soon"><span class="no">P-06</span><span class="t">Next project to be added</span></li>
     </ol>
   </section>
 
@@ -903,7 +920,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     <div class="titleblock frame">
       <div><span class="k">Title</span><h3>&ldquo;The Eye&rdquo;</h3></div>
       <div><span class="k">Drawn</span><span class="v">J. Francis</span></div>
-      <div><span class="k">Rev · Date</span><span class="v">V2 · Nov 2026</span></div>
+      <div><span class="k">Rev · Date</span><span class="v">V3 · Nov 2026</span></div>
       <div><span class="k">Status</span><span class="status"><span class="chip hot">In development</span></span></div>
     </div>
 
@@ -972,29 +989,38 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
         <header><span class="rv">TUR</span><h4>Rangefinder turret</h4><span class="chip hot">Bench build</span></header>
         <p>A TF-Luna infrared laser rangefinder on a pan and tilt mount laid out like a ship's close-in weapon system: a NEMA 17 stepper driven by an Applied Motion STR2 for pan, and a Feetech FT1117M metal-gear servo for tilt. The mount went from a SOLIDWORKS assembly (Eye V2.5) to printed parts, and the first printed turret is now assembled on the bench next to the V2 head. The tracking and handoff logic already runs against a simulated turret, and hardware testing is next.</p>
         <div class="rgal four">
-          <figure class="rfig"><div class="rfig-img fit light"><img src="img/radar/tur-v25-cad.jpg" alt="SOLIDWORKS assembly of the Eye V2.5 turret: rangefinder in a tilting yoke on a pan base" loading="lazy" width="682" height="1000"></div><figcaption><span class="fno">Fig. 3.1</span>Eye V2.5 turret assembly in SOLIDWORKS</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-first-print.jpg" alt="First 3D printed turret base and bracket" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.2</span>First printed base and pan bracket</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-printed.jpg" alt="Printed turret with the TF-Luna rangefinder and tilt servo fitted" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.3</span>Printed turret with the TF-Luna fitted</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-bench.jpg" alt="Bench setup with the turret beside the V2 radar head and wiring" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.4</span>Turret and V2 head together on the bench</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-stepper.jpg" alt="NEMA 17 stepper motor" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.5</span>NEMA 17 pan stepper</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-driver.jpg" alt="Applied Motion STR2 step driver" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.6</span>STR2 step driver</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-servo.jpg" alt="Feetech FT1117M servo with horn fitted" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.7</span>FT1117M tilt servo with horn</figcaption></figure>
-          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-a4988.jpg" alt="XIAO ESP32-S3 and A4988 stepper driver on a mini breadboard" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.8</span>XIAO with an A4988 for early stepper tests</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fit light"><img src="img/radar/tur-v25-cad.jpg" alt="SOLIDWORKS assembly of the Eye V2.5 turret: rangefinder in a tilting yoke on a pan base" loading="lazy" width="682" height="1000"></div><figcaption><span class="fno">Fig. T.1</span>Eye V2.5 turret assembly in SOLIDWORKS</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-first-print.jpg" alt="First 3D printed turret base and bracket" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.2</span>First printed base and pan bracket</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-printed.jpg" alt="Printed turret with the TF-Luna rangefinder and tilt servo fitted" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.3</span>Printed turret with the TF-Luna fitted</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-bench.jpg" alt="Bench setup with the turret beside the V2 radar head and wiring" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.4</span>Turret and V2 head together on the bench</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-stepper.jpg" alt="NEMA 17 stepper motor" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.5</span>NEMA 17 pan stepper</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-driver.jpg" alt="Applied Motion STR2 step driver" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.6</span>STR2 step driver</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/turret-servo.jpg" alt="Feetech FT1117M servo with horn fitted" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.7</span>FT1117M tilt servo with horn</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fill"><img src="img/radar/tur-a4988.jpg" alt="XIAO ESP32-S3 and A4988 stepper driver on a mini breadboard" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. T.8</span>XIAO with an A4988 for early stepper tests</figcaption></figure>
         </div>
       </article>
 
       <article class="rlog">
-        <header><span class="rv">V4</span><h4>Integrated two-radar unit</h4><span class="chip hot">Design</span></header>
-        <p>The final two-radar version and the planned first fully functional build. The upside-down T radar pair is set into the front face of a single housing, and the turret sits on a pan bearing on top. The TF-Luna and the tilt servo ride on the turret arm above the radars, so everything shares one compact body.</p>
+        <header><span class="rv">V3</span><h4>Integrated two-radar unit</h4><span class="chip hot">Design</span></header>
+        <p>The final two-radar version and the planned first fully functional build, designed fresh rather than iterated from V2. The upside-down T radar pair is set into the front face of a single housing, and the turret sits on a pan bearing on top. The TF-Luna and the tilt servo ride on the turret arm above the radars, so everything shares one compact body. The upright radar sits on the pan axis, with the extra space beside it used for wiring.</p>
         <div class="rgal one">
-          <figure class="rfig"><div class="rfig-img fit light"><img src="img/radar/v4-cad.jpg" alt="SOLIDWORKS render of the Eye V4: two radars in an upside-down T on the front of a box housing, with the TF-Luna rangefinder turret on top" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 4.1</span>Eye V4 in SOLIDWORKS</figcaption></figure>
+          <figure class="rfig"><div class="rfig-img fit light"><img src="img/radar/v3-cad.jpg" alt="SOLIDWORKS render of the Eye V3: two radars in an upside-down T on the front of a box housing, with the TF-Luna rangefinder turret on top" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. 3.1</span>Eye V3 in SOLIDWORKS</figcaption></figure>
         </div>
       </article>
 
       <article class="rlog">
-        <header><span class="rv">V3</span><h4>Four radars, wider coverage</h4><span class="chip mute">Planned</span></header>
-        <p>Two upside-down T pairs on an angled front face, with overlapping fields of view so there is no blind spot in front and wider coverage to the sides.</p>
+        <header><span class="rv">V4</span><h4>Four radars, wider coverage</h4><span class="chip mute">Design study</span></header>
+        <p>Two upside-down T pairs on an angled front face, with overlapping fields of view so there is no blind spot in front and wider coverage to the sides. Layout studies for V4 start once the V3 unit has been tested.</p>
       </article>
+    </div>
+
+    <div class="rblock">
+      <h3>Roadmap</h3>
+      <ol class="steps rsteps">
+        <li><span class="n">1</span><div><h3>Functional V3 Eye test</h3><p>Build the V3 unit and run the full system for the first time: both radars, the turret and the laser working together, with tracking and the radar-to-laser handoff tested on real people instead of the simulator.</p></div><span class="chip hot">Up next</span></li>
+        <li><span class="n">2</span><div><h3>V4 designs</h3><p>Design the four-radar version in SOLIDWORKS: two upside-down T pairs on an angled front face for wider coverage with no blind spot in front.</p></div><span class="chip mute">Planned</span></li>
+        <li><span class="n">3</span><div><h3>Smart target selection</h3><p>Today the Eye locks onto the closest moving person, and a joystick lets the operator pick a different target. Smarter, automatic selection of who to track is the next software step. Details to follow.</p></div><span class="chip mute">Planned</span></li>
+      </ol>
     </div>
 
     <div class="rblock">
@@ -1011,11 +1037,28 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     </div>
   </section>
 
+  <section class="section" id="larry" aria-labelledby="larry-title">
+    <h2 id="larry-title">P-02 · Larry</h2>
+    <div class="titleblock frame">
+      <div><span class="k">Title</span><h3>Larry</h3></div>
+      <div><span class="k">Drawn</span><span class="v">J. Francis</span></div>
+      <div><span class="k">Rev · Date</span><span class="v">Concept · Nov 2026</span></div>
+      <div><span class="k">Status</span><span class="status"><span class="chip mute">Concept</span></span></div>
+    </div>
+    <div class="rproblem frame">
+      <span class="eyebrow">Overview</span>
+      <h3>A personal assistant, built one system at a time</h3>
+      <p class="rlead">Larry is a long-term project to build my own personal assistant, inspired by J.A.R.V.I.S. from the Iron Man films. The first piece of hardware is a <strong>robot arm</strong>, and more systems will be added to Larry's ecosystem over time.</p>
+    </div>
+    <p class="rfine">Details coming soon.</p>
+  </section>
+
   <div class="simzone">
   <section class="study" id="study" aria-labelledby="tb-title">
     <div class="ptabs" role="tablist" aria-label="Aircraft studies">
-      <button type="button" role="tab" id="ptab-f16" data-ac="f16" aria-selected="true"><span class="pn">P-02</span>F-16 Fighting Falcon</button>
-      <button type="button" role="tab" id="ptab-su47" data-ac="su47" aria-selected="false"><span class="pn">P-03</span>Su-47 Berkut</button>
+      <button type="button" role="tab" id="ptab-f15" data-ac="f15" aria-selected="false"><span class="pn">P-03</span>F-15A Eagle</button>
+      <button type="button" role="tab" id="ptab-f16" data-ac="f16" aria-selected="true"><span class="pn">P-04</span>F-16 Fighting Falcon</button>
+      <button type="button" role="tab" id="ptab-su47" data-ac="su47" aria-selected="false"><span class="pn">P-05</span>Su-47 Berkut</button>
     </div>
 
     <div class="titleblock frame">
@@ -1192,7 +1235,7 @@ Ground speed = V·cos γ + wind</div>
 
   <footer>
     <span>James Francis · Mechanical engineering</span>
-    <span>Rev I · updated 2026-11-15</span>
+    <span>Rev J · updated 2026-11-29</span>
   </footer>
 </div>
 
@@ -1204,6 +1247,62 @@ const D2R = Math.PI/180, G0 = 9.80665, RAIR = 287.053;
 
 /* ---------- aircraft definitions (meters, x aft from the nose, y right, z up) ---------- */
 const AIRCRAFT = {
+  f15: {
+    key:'f15', short:'F-15A', name:'F-15A Eagle', title:'F-15A Eagle wing study',
+    rev:'A · 2026-11-29', status:'Planned',
+    S:56.5, b:13.05, lam:0.25, sweepC4:38.7, sweepLE:45, tc:0.045, camber:0.010,
+    CD0:0.021, e:0.82, kappa:0.95, alpha0:-1.0, CLmax0:1.45, kv:0.4, kappaA:0.87,
+    flapEta0:0.14, flapEta1:0.50, flapTau:0.55, flapCD:0.0009, hinge:0.76, flap:[0,30,0],
+    flapName:'Flap',
+    Tdry:65.3e3, Tab:106e3, nEng:2, lapse:0.7, engine:'2 × P&W F100-PW-100', engineNote:'Afterburning turbofan of the F-15A/B.',
+    mass:[12975,25400,18885], alt:[0,19000,6000], stab:[-15,29,0], thr:30,
+    Cm0:0.03, Cma:-0.012, Cmde:0.0105, Cmdf:-0.003,
+    lim:{ eas:1480/3.6, mach:2.5, flapEas:460/3.6 },
+    loadBias:0.1, yBody:1.7, length:19.43,
+    model:{
+      wingX0:7.9, wingZ:0.3,
+      fuse:[[0,.02,.02,.02],[.6,.18,.18,.16],[1.5,.34,.36,.3],[2.6,.48,.52,.42],[3.8,.58,.64,.5],[5,.64,.72,.55],[6.2,.74,.74,.58],[7.5,.92,.7,.6],[9,1.1,.66,.6],[11,1.22,.62,.58],[13,1.24,.6,.57],[15,1.2,.58,.56],[16.5,1.12,.56,.55],[17.6,1.06,.55,.55]],
+      canopy:{ x:4.4, z:.7, len:3.6, w:.42, h:.5 },
+      intakes:[{ y:-1.3, st:[[5.6,.42,.6,-.05],[7,.45,.6,-.05],[9,.45,.56,-.05],[11,.4,.5,-.05],[12.6,.28,.4,-.05]] },
+               { y:1.3, st:[[5.6,.42,.6,-.05],[7,.45,.6,-.05],[9,.45,.56,-.05],[11,.4,.5,-.05],[12.6,.28,.4,-.05]] }],
+      nozzles:[{ y:-.62, z:0, x0:17.5, x1:18.9, r0:.56, r1:.49 },{ y:.62, z:0, x0:17.5, x1:18.9, r0:.56, r1:.49 }],
+      lex:null,
+      htail:{ rootY:1.75, tipY:4.3, rootX:15.9, tipX:17.9, rootC:3.3, tipC:1.4, z:0, dihedral:0, pivot:.4, tc:.04, gain:-1 },
+      canard:null,
+      vtails:[{ y:-1.5, cant:0, rootX:14.6, rootZ:.55, rootC:4.0, tipX:17.0, tipZ:3.3, tipC:1.4, tc:.05 },
+              { y:1.5, cant:0, rootX:14.6, rootZ:.55, rootC:4.0, tipX:17.0, tipZ:3.3, tipC:1.4, tc:.05 }],
+      profile:[[0,0],[1.5,.36],[3,.6],[4.3,.7],[5.4,1.2],[7.2,1.0],[9,.72],[14.6,.6],[17,3.3],[18.4,3.3],[18.6,.6],[17.5,.56],[18.9,.49],[18.9,-.49],[17.5,-.56],[12.6,-.6],[5.6,-.65],[5.6,-.3],[3,-.5],[1.5,-.3]],
+      nozzleProfile:[[17.5,.56],[18.9,.49],[18.9,-.49],[17.5,-.56]]
+    },
+    intro:[
+      'The McDonnell Douglas <strong>F-15A Eagle</strong> first flew on 27 July 1972 and entered US Air Force service in January 1976 as a dedicated air superiority fighter. Its large, lightly loaded wing has <strong>45° of leading-edge sweep</strong>, a taper ratio of 0.25 and conical camber, with a thin NACA 64A-series section that thins from about 6% at the root to 3% at the tip.',
+      'Where the F-16 relies on fly-by-wire and vortex lift, the F-15 gets its turning performance from low wing loading and high thrust, with conventional plain flaps, ailerons and all-moving stabilators. This study models the wing, flaps and stabilators on the same analytical model as the other aircraft, using published dimensions where they exist and documented estimates where they do not. SOLIDWORKS Flow Simulation results will follow the F-16 study.'
+    ],
+    specs:[['Span',{v:13.05,k:'len',d:2,di:1}],['Wing area',{v:56.48,k:'area',d:2,di:0}],['Aspect ratio','3.01'],['LE sweep','45°'],['Length',{v:19.43,k:'len',d:2,di:1}],['Max takeoff',{v:25400,k:'mass'}],['Engines','2 × F100-PW-100'],['Thrust, each',{pair:[65300,106000],k:'force',d:1}]],
+    assume:[
+      ['Span, wing area','13.05 m, 56.5 m²','Published 608 ft² reference wing.'],
+      ['Planform','45° LE sweep, taper 0.25','Published. Quarter-chord sweep 38.7° derived.'],
+      ['Root / tip chord','6.93 / 1.73 m','Derived from area, span and taper.'],
+      ['Section','NACA 64A(.055)5.9 root, 64A203 tip','Published. Modeled as one 4.5% thick section with α₀ ≈ −1.0°; the conical camber is not modeled.'],
+      ['Lift slope','DATCOM','Helmholtz–Diederich with Prandtl–Glauert, as for the Su-47.'],
+      ['Vortex lift','0.4 · sin²α · cos α','Small. The F-15 has no leading-edge extensions; this stands in for the body and intake lift at high angle of attack.'],
+      ['C<sub>D0</sub>, Oswald e','0.021, 0.82','Estimated for a clean twin-engine fighter.'],
+      ['Pitch trim','C<sub>m</sub> = 0.03 − 0.012α + 0.0105δ<sub>e</sub> − 0.003δ<sub>f</sub>','Stable linear model (per degree), the same as the Su-47. The F-15A has a mechanical control system with stability augmentation.'],
+      ['Flaps','0° to +30°, 14–50% semispan','Plain flap, 24% chord. The ailerons outboard are not modeled.'],
+      ['Stabilators','−15° to +29°','Assumed travel, trailing edge down to trailing edge up.'],
+      ['Engines','65.3 / 106 kN each','F100-PW-100, dry / afterburning. Lapse ∝ σ<sup>0.7</sup>.'],
+      ['Mass','12,975 / 18,885 / 25,400 kg','Published empty, normal takeoff and maximum takeoff.'],
+      ['Speed limits','1,480 km/h EAS, M 2.5','Published maximums (about 800 kt and Mach 2.5 at altitude). Flaps down: 460 km/h (250 kt) assumed.']
+    ],
+    sources:'Sources: <a href="https://aerospaceweb.org/aircraft/fighter/f15/" target="_blank" rel="noopener">Aerospaceweb F-15 data</a> · <a href="https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/579650/mcdonnell-douglas-f-15a-eagle/" target="_blank" rel="noopener">National Museum of the USAF F-15A fact sheet</a>. Aerodynamic coefficients are estimates.',
+    roadmap:[
+      ['Wing, flap and stabilator geometry','Planform, NACA 64A section and flap cut-outs modeled in SOLIDWORKS from published dimensions.','mute','Planned'],
+      ['Analytical baseline','The model running on this page.','ok','Live'],
+      ['Flow Simulation sweep','External-flow parametric study over angle of attack, flap, stabilator, Mach and altitude.','mute','Planned'],
+      ['Results on the 3D model','CFD surface fields mapped onto the exported model.','mute','Planned'],
+      ['Comparison with the F-16','Lift, drag and turning performance of the two wings compared at matched flight conditions.','mute','Planned']
+    ]
+  },
   f16: {
     key:'f16', short:'F-16', name:'F-16 Fighting Falcon', title:'F-16 Fighting Falcon wing study',
     rev:'A · 2026-11-11', status:'In progress',
@@ -1659,7 +1758,7 @@ function controlDefs(){
     { group:'Pitch and configuration', pitch:true, items:[
       { id:'de', label:'Stabilator', unit:'°', dec:2, signed:true, min:AC.stab[0], max:AC.stab[1], step:0.01, val:AC.stab[2], ends:[(AC.stab[0] < 0 ? MINUS : '+') + Math.abs(AC.stab[0]) + '° nose down', '+' + AC.stab[1] + '° nose up'] },
       { id:'aoa', label:'Angle of attack', unit:'°', dec:2, min:-6, max:24, step:0.01, val:4, ends:[MINUS + '6°','24°'] },
-      { id:'flap', label:AC.flapName + ' deflection', unit:'°', dec:2, signed:true, min:AC.flap[0], max:AC.flap[1], step:0.01, val:AC.flap[2], ends:[MINUS + Math.abs(AC.flap[0]) + '° up', '+' + AC.flap[1] + '° down'] } ]},
+      { id:'flap', label:AC.flapName + ' deflection', unit:'°', dec:2, signed:true, min:AC.flap[0], max:AC.flap[1], step:0.01, val:AC.flap[2], ends:[AC.flap[0] < 0 ? MINUS + Math.abs(AC.flap[0]) + '° up' : '0° retracted', '+' + AC.flap[1] + '° down'] } ]},
     { group:'Loading and wind', items:[
       { id:'mass', label:'Gross mass', kind:'mass', unit:'kg', dec:0, min:AC.mass[0], max:AC.mass[1], step:1, val:AC.mass[2], ends:[fmt(AC.mass[0]) + ' kg', fmt(AC.mass[1]) + ' kg'] },
       { id:'wind', label:'Wind along track', kind:'wind', unit:'kt', dec:2, signed:true, min:-100, max:100, step:0.01, val:0, ends:['100 kt head','100 kt tail'] } ]}
