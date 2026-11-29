@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
-/* Layout: flight-test data sheet. A drawing title block heads the study; controls on the left, instruments and the surface map on the right; method notes and roadmap below. */
+/* Layout: flight-test data sheet. A drawing title block heads the study; controls on the left, instruments and the surface map on the right; method notes below. */
 :root{
   /* single committed look: black ground, white type and frames, red details */
   --paper:#000000; --panel:#0A0A0A; --panel-2:#151515;
@@ -511,10 +511,6 @@ input.val[readonly]{border-bottom-color:transparent;color:var(--ink-2);cursor:de
 .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .toc .soon{border:1px dashed var(--ink-3);padding:var(--s-3) var(--s-4)}
 
-/* ---------- roadmap dropdown ---------- */
-details.rm .tog::before{content:"+  Show the roadmap"}
-details.rm[open] > summary .tog::before{content:"−  Hide"}
-
 /* ---------- about: qualifications ---------- */
 .hire{border:1px solid var(--frame);border-left:3px solid var(--accent);background:var(--panel);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3);max-width:72ch}
 .hire .eyebrow{color:var(--ink);font:600 26px/1.15 var(--font-display);letter-spacing:.02em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px;align-self:flex-start}
@@ -828,7 +824,6 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
   <a href="#sim" data-sec="sim"><span class="code">05</span><span class="lbl">Flight data</span></a>
   <a href="#viz" data-sec="viz"><span class="code">06</span><span class="lbl">Forces &amp; flow</span></a>
   <a href="#method" data-sec="method"><span class="code">07</span><span class="lbl">Method</span></a>
-  <a href="#roadmap" data-sec="roadmap"><span class="code">08</span><span class="lbl">Roadmap</span></a>
 </nav>
 
 <div class="wrap">
@@ -849,7 +844,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#radar">Radar</a>
-      <a href="#f16">F-16 study</a>
+      <a href="#study">Wing studies</a>
     </nav>
   </header>
 
@@ -1048,7 +1043,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     <div class="rproblem frame">
       <span class="eyebrow">Overview</span>
       <h3>A personal assistant, built one system at a time</h3>
-      <p class="rlead">Larry is a long-term project to build my own personal assistant, inspired by J.A.R.V.I.S. from the Iron Man films. The first piece of hardware is a <strong>robot arm</strong>, and more systems will be added to Larry's ecosystem over time.</p>
+      <p class="rlead">Larry is a long-term project to build my own personal assistant, inspired by J.A.R.V.I.S. from the Iron Man films. The first piece of hardware is a <strong>3D printed, home-made robot arm</strong>, and more systems will be added to Larry's ecosystem over time.</p>
     </div>
     <p class="rfine">Details coming soon.</p>
   </section>
@@ -1056,8 +1051,8 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
   <div class="simzone">
   <section class="study" id="study" aria-labelledby="tb-title">
     <div class="ptabs" role="tablist" aria-label="Aircraft studies">
-      <button type="button" role="tab" id="ptab-f15" data-ac="f15" aria-selected="false"><span class="pn">P-03</span>F-15A Eagle</button>
-      <button type="button" role="tab" id="ptab-f16" data-ac="f16" aria-selected="true"><span class="pn">P-04</span>F-16 Fighting Falcon</button>
+      <button type="button" role="tab" id="ptab-f15" data-ac="f15" aria-selected="true"><span class="pn">P-03</span>F-15A Eagle</button>
+      <button type="button" role="tab" id="ptab-f16" data-ac="f16" aria-selected="false"><span class="pn">P-04</span>F-16 Fighting Falcon</button>
       <button type="button" role="tab" id="ptab-su47" data-ac="su47" aria-selected="false"><span class="pn">P-05</span>Su-47 Berkut</button>
     </div>
 
@@ -1226,13 +1221,6 @@ Ground speed = V·cos γ + wind</div>
 
   </div>
 
-  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
-    <details class="method rm" id="roadmap-details">
-    <summary><h2 id="roadmap-title">Roadmap</h2><span class="tog" aria-hidden="true"></span></summary>
-    <div class="method-body"><ol class="steps" id="roadmap-list"></ol></div>
-    </details>
-  </section>
-
   <footer>
     <span>James Francis · Mechanical engineering</span>
     <span>Rev J · updated 2026-11-29</span>
@@ -1260,19 +1248,22 @@ const AIRCRAFT = {
     lim:{ eas:1480/3.6, mach:2.5, flapEas:460/3.6 },
     loadBias:0.1, yBody:1.7, length:19.43,
     model:{
-      wingX0:7.9, wingZ:0.3,
-      fuse:[[0,.02,.02,.02],[.6,.18,.18,.16],[1.5,.34,.36,.3],[2.6,.48,.52,.42],[3.8,.58,.64,.5],[5,.64,.72,.55],[6.2,.74,.74,.58],[7.5,.92,.7,.6],[9,1.1,.66,.6],[11,1.22,.62,.58],[13,1.24,.6,.57],[15,1.2,.58,.56],[16.5,1.12,.56,.55],[17.6,1.06,.55,.55]],
-      canopy:{ x:4.4, z:.7, len:3.6, w:.42, h:.5 },
-      intakes:[{ y:-1.3, st:[[5.6,.42,.6,-.05],[7,.45,.6,-.05],[9,.45,.56,-.05],[11,.4,.5,-.05],[12.6,.28,.4,-.05]] },
-               { y:1.3, st:[[5.6,.42,.6,-.05],[7,.45,.6,-.05],[9,.45,.56,-.05],[11,.4,.5,-.05],[12.6,.28,.4,-.05]] }],
-      nozzles:[{ y:-.62, z:0, x0:17.5, x1:18.9, r0:.56, r1:.49 },{ y:.62, z:0, x0:17.5, x1:18.9, r0:.56, r1:.49 }],
+      wingX0:7.9, wingZ:0.4,
+      // rows: [x, half-width, top, bottom, centre z, squareness]; low squareness = boxy section
+      fuse:[[0,.02,.02,.02,-.05,.8],[.8,.2,.2,.18,-.05,.8],[2,.4,.38,.34,-.03,.8],[3.2,.52,.5,.45,0,.75],[4.3,.6,.58,.52,0,.7],[5.5,.66,.62,.58,0,.6],[7,.78,.66,.62,0,.5],[8.5,1.0,.62,.62,0,.42],[10,1.25,.55,.6,0,.36],[12,1.38,.5,.58,0,.32],[14,1.38,.48,.55,0,.32],[15.8,1.3,.46,.52,0,.36],[17,1.15,.5,.5,0,.42],[17.5,1.1,.52,.52,0,.45]],
+      canopy:{ x:5.6, z:.74, len:3.5, w:.47, h:.6 },
+      intakes:[{ y:-1.33, pe:.3, st:[[5.3,.48,.68,-.05],[6.5,.5,.68,-.05],[8.5,.5,.64,-.03],[11,.46,.56,0],[13.5,.38,.46,0],[15.3,.28,.36,0]] },
+               { y:1.33, pe:.3, st:[[5.3,.48,.68,-.05],[6.5,.5,.68,-.05],[8.5,.5,.64,-.03],[11,.46,.56,0],[13.5,.38,.46,0],[15.3,.28,.36,0]] }],
+      pods:[{ y:-1.6, st:[[13.2,.05,.05,.05,0,.6],[14.2,.22,.25,.22,0,.6],[16,.24,.28,.24,0,.6],[18.4,.2,.22,.2,0,.6],[19.2,.06,.08,.06,0,.6]] },
+            { y:1.6, st:[[13.2,.05,.05,.05,0,.6],[14.2,.22,.25,.22,0,.6],[16,.24,.28,.24,0,.6],[18.4,.2,.22,.2,0,.6],[19.2,.06,.08,.06,0,.6]] }],
+      nozzles:[{ y:-.62, z:0, x0:17.4, x1:18.7, r0:.55, r1:.48 },{ y:.62, z:0, x0:17.4, x1:18.7, r0:.55, r1:.48 }],
       lex:null,
-      htail:{ rootY:1.75, tipY:4.3, rootX:15.9, tipX:17.9, rootC:3.3, tipC:1.4, z:0, dihedral:0, pivot:.4, tc:.04, gain:-1 },
+      htail:{ rootY:1.75, tipY:4.3, rootX:16.3, tipX:18.3, rootC:3.0, tipC:1.05, z:0, dihedral:0, pivot:.4, tc:.04, gain:-1 },
       canard:null,
-      vtails:[{ y:-1.5, cant:0, rootX:14.6, rootZ:.55, rootC:4.0, tipX:17.0, tipZ:3.3, tipC:1.4, tc:.05 },
-              { y:1.5, cant:0, rootX:14.6, rootZ:.55, rootC:4.0, tipX:17.0, tipZ:3.3, tipC:1.4, tc:.05 }],
-      profile:[[0,0],[1.5,.36],[3,.6],[4.3,.7],[5.4,1.2],[7.2,1.0],[9,.72],[14.6,.6],[17,3.3],[18.4,3.3],[18.6,.6],[17.5,.56],[18.9,.49],[18.9,-.49],[17.5,-.56],[12.6,-.6],[5.6,-.65],[5.6,-.3],[3,-.5],[1.5,-.3]],
-      nozzleProfile:[[17.5,.56],[18.9,.49],[18.9,-.49],[17.5,-.56]]
+      vtails:[{ y:-1.6, cant:-2, rootX:14.3, rootZ:.3, rootC:3.9, tipX:16.5, tipZ:3.4, tipC:1.25, tc:.05 },
+              { y:1.6, cant:2, rootX:14.3, rootZ:.3, rootC:3.9, tipX:16.5, tipZ:3.4, tipC:1.25, tc:.05 }],
+      profile:[[0,-.03],[1,.2],[2.2,.36],[3.4,.5],[3.9,.58],[5,1.1],[6,1.22],[7.3,.95],[9,.66],[12,.52],[14.3,.5],[16.5,3.4],[17.75,3.4],[18.2,.5],[17.4,.5],[18.7,.48],[18.7,-.48],[17.4,-.52],[15.3,-.6],[11,-.6],[8.5,-.7],[5.3,-.73],[5.3,-.2],[3.2,-.45],[1,-.2]],
+      nozzleProfile:[[17.4,.5],[18.7,.48],[18.7,-.48],[17.4,-.52]]
     },
     intro:[
       'The McDonnell Douglas <strong>F-15A Eagle</strong> first flew on 27 July 1972 and entered US Air Force service in January 1976 as a dedicated air superiority fighter. Its large, lightly loaded wing has <strong>45° of leading-edge sweep</strong>, a taper ratio of 0.25 and conical camber, with a thin NACA 64A-series section that thins from about 6% at the root to 3% at the tip.',
@@ -1294,14 +1285,7 @@ const AIRCRAFT = {
       ['Mass','12,975 / 18,885 / 25,400 kg','Published empty, normal takeoff and maximum takeoff.'],
       ['Speed limits','1,480 km/h EAS, M 2.5','Published maximums (about 800 kt and Mach 2.5 at altitude). Flaps down: 460 km/h (250 kt) assumed.']
     ],
-    sources:'Sources: <a href="https://aerospaceweb.org/aircraft/fighter/f15/" target="_blank" rel="noopener">Aerospaceweb F-15 data</a> · <a href="https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/579650/mcdonnell-douglas-f-15a-eagle/" target="_blank" rel="noopener">National Museum of the USAF F-15A fact sheet</a>. Aerodynamic coefficients are estimates.',
-    roadmap:[
-      ['Wing, flap and stabilator geometry','Planform, NACA 64A section and flap cut-outs modeled in SOLIDWORKS from published dimensions.','mute','Planned'],
-      ['Analytical baseline','The model running on this page.','ok','Live'],
-      ['Flow Simulation sweep','External-flow parametric study over angle of attack, flap, stabilator, Mach and altitude.','mute','Planned'],
-      ['Results on the 3D model','CFD surface fields mapped onto the exported model.','mute','Planned'],
-      ['Comparison with the F-16','Lift, drag and turning performance of the two wings compared at matched flight conditions.','mute','Planned']
-    ]
+    sources:'Sources: <a href="https://aerospaceweb.org/aircraft/fighter/f15/" target="_blank" rel="noopener">Aerospaceweb F-15 data</a> · <a href="https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/579650/mcdonnell-douglas-f-15a-eagle/" target="_blank" rel="noopener">National Museum of the USAF F-15A fact sheet</a>. Aerodynamic coefficients are estimates.'
   },
   f16: {
     key:'f16', short:'F-16', name:'F-16 Fighting Falcon', title:'F-16 Fighting Falcon wing study',
@@ -1317,14 +1301,14 @@ const AIRCRAFT = {
     loadBias:0.15, yBody:0.85, length:15.03, lef:{ chord:0.15, k:1.38, max:25 }, tables:true, aoaLimit:25,
     model:{
       wingX0:7.55, wingZ:0.0,
-      fuse:[[0,.02,.02,.02],[.4,.14,.14,.12],[1,.28,.28,.25],[1.8,.4,.42,.36],[2.8,.52,.56,.46],[3.8,.6,.65,.52],[4.8,.66,.72,.56],[6,.74,.78,.6],[7.2,.8,.8,.64],[8.5,.86,.79,.66],[9.8,.86,.77,.68],[11,.82,.73,.68],[12.2,.74,.68,.64],[13.3,.66,.62,.58],[14.2,.6,.58,.55],[14.6,.56,.55,.53]],
+      fuse:[[0,.02,.02,.02,-.05,.8],[.4,.14,.14,.12,-.05,.8],[1,.28,.28,.25,-.04,.8],[1.8,.4,.42,.36,-.02,.8],[2.8,.52,.56,.46,0,.74],[3.8,.6,.65,.52,0,.66],[4.8,.66,.72,.56,0,.58],[6,.74,.78,.6,0,.54],[7.2,.8,.8,.64,0,.52],[8.5,.86,.79,.66,0,.52],[9.8,.86,.77,.68,0,.55],[11,.82,.73,.68,0,.58],[12.2,.74,.68,.64,0,.62],[13.3,.66,.62,.58,0,.7],[14.2,.6,.58,.55,0,.76],[14.6,.56,.55,.53,0,.8]],
       canopy:{ x:4.75, z:.66, len:3.5, w:.44, h:.48 },
-      intakes:[{ y:0, st:[[4.6,.56,.45,-1.0],[5.4,.57,.45,-.98],[6.8,.55,.42,-.9],[8.4,.5,.38,-.8],[10,.4,.3,-.66],[11.4,.24,.18,-.52]] }],
+      intakes:[{ y:0, pe:.55, st:[[4.6,.56,.45,-1.0],[5.4,.57,.45,-.98],[6.8,.55,.42,-.9],[8.4,.5,.38,-.8],[10,.4,.3,-.66],[11.4,.24,.18,-.52]] }],
       nozzles:[{ y:0, z:0, x0:14.55, x1:15.03, r0:.53, r1:.45 }],
       ventral:[{ y:-.5, cant:-15, rootX:11.3, rootZ:-.6, rootC:1.8, tipX:12.3, tipZ:-1.12, tipC:.9, tc:.05 },{ y:.5, cant:15, rootX:11.3, rootZ:-.6, rootC:1.8, tipX:12.3, tipZ:-1.12, tipC:.9, tc:.05 }],
       chute:{ x0:14.15, x1:15.1, z:.78, w:.36, h:.3 },
       tipRails:{ len:3.4 },
-      lex:[[4.2,.6],[6.2,.98],[7.6,1.18],[8.64,1.3]],
+      lex:[[3.6,.55],[5.2,.86],[6.6,1.06],[7.8,1.22],[8.69,1.36]],
       htail:{ rootY:.9, tipY:2.79, rootX:12.5, tipX:14.05, rootC:2.4, tipC:.85, z:-.12, dihedral:-10, pivot:.35, tc:.045, gain:-1 },
       canard:null,
       vtails:[{ y:0, cant:0, rootX:10.4, rootZ:.7, rootC:4.2, tipX:13.4, tipZ:3.55, tipC:1.1, tc:.05 }],
@@ -1351,14 +1335,7 @@ const AIRCRAFT = {
       ['Throttle','MIL detent at 90% travel','Idle to MIL over the first 90% of lever travel, afterburner over the last 10%.'],
       ['Speed limits','1,470 km/h EAS, M 2.05','Published sea-level and high-altitude maximums. Flaps-down limit 445 km/h (240 kt) assumed.']
     ],
-    sources:'Sources: <a href="https://aerospaceweb.org/aircraft/fighter/f16/" target="_blank" rel="noopener">Aerospaceweb F-16 data</a> · <a href="https://ntrs.nasa.gov/citations/19800005879" target="_blank" rel="noopener">NASA TP-1538 F-16 wind-tunnel data</a> · <a href="https://github.com/stanleybak/AeroBenchVVPython" target="_blank" rel="noopener">Stevens &amp; Lewis F-16 tables (AeroBench)</a> · <a href="https://archive.aoe.vt.edu/mason/Mason_f/F16S04.pdf" target="_blank" rel="noopener">Mason, Virginia Tech F-16 study</a> · <a href="https://www.geaerospace.com/sites/default/files/datasheet-F110-GE-129.pdf" target="_blank" rel="noopener">GE F110-GE-129 datasheet</a>',
-    roadmap:[
-      ['Wing, flaperon and stabilator geometry','Modeled in SOLIDWORKS from published dimensions: NACA 64A204 section, 40° leading-edge sweep.','hot','Up next'],
-      ['Analytical baseline','The model running on this page. It sets expectations for the CFD and gives the site live numbers today.','ok','Live'],
-      ['Flow Simulation sweep','External-flow parametric study over angle of attack, flaperon, stabilator, Mach and altitude.','mute','Planned'],
-      ['Results on the 3D model','CFD surface fields mapped onto the exported SOLIDWORKS model in place of the analytical colors.','mute','Planned'],
-      ['CFD validation','SOLIDWORKS Flow Simulation lift, drag and pitching moment compared against the NASA TP-1538 wind-tunnel data this page now runs on.','mute','Planned']
-    ]
+    sources:'Sources: <a href="https://aerospaceweb.org/aircraft/fighter/f16/" target="_blank" rel="noopener">Aerospaceweb F-16 data</a> · <a href="https://ntrs.nasa.gov/citations/19800005879" target="_blank" rel="noopener">NASA TP-1538 F-16 wind-tunnel data</a> · <a href="https://github.com/stanleybak/AeroBenchVVPython" target="_blank" rel="noopener">Stevens &amp; Lewis F-16 tables (AeroBench)</a> · <a href="https://archive.aoe.vt.edu/mason/Mason_f/F16S04.pdf" target="_blank" rel="noopener">Mason, Virginia Tech F-16 study</a> · <a href="https://www.geaerospace.com/sites/default/files/datasheet-F110-GE-129.pdf" target="_blank" rel="noopener">GE F110-GE-129 datasheet</a>'
   },
   su47: {
     key:'su47', short:'Su-47', name:'Su-47 Berkut', title:'Su-47 Berkut forward-swept wing study',
@@ -1374,18 +1351,20 @@ const AIRCRAFT = {
     loadBias:-0.3, yBody:1.6, length:22.6,
     model:{
       wingX0:15.2, wingZ:-0.05,
-      fuse:[[0,.02,.02,.02],[1,.28,.28,.24],[2.8,.52,.55,.45],[4.8,.66,.7,.55],[7,.76,.82,.6],[10,.82,.8,.6],[14,.86,.78,.58],[17.5,.8,.7,.52],[20,.62,.55,.45],[21.6,.4,.36,.32],[22.3,.2,.2,.2]],
-      canopy:{ x:6.0, z:.72, len:3.8, w:.42, h:.42 },
-      intakes:[{ y:-1.15, st:[[7.2,.46,.55,-.35],[9,.5,.56,-.35],[13,.55,.55,-.32],[17,.55,.55,-.3],[20.8,.52,.52,-.3]] },
-               { y:1.15, st:[[7.2,.46,.55,-.35],[9,.5,.56,-.35],[13,.55,.55,-.32],[17,.55,.55,-.3],[20.8,.52,.52,-.3]] }],
-      nozzles:[{ y:-1.15, z:-.3, x0:20.75, x1:22.6, r0:.53, r1:.46 },{ y:1.15, z:-.3, x0:20.75, x1:22.6, r0:.53, r1:.46 }],
-      lex:null,
-      htail:{ rootY:1.7, tipY:3.9, rootX:19.7, tipX:21.1, rootC:2.6, tipC:1.2, z:-.25, dihedral:0, pivot:.4, tc:.04, gain:-1 },
+      fuse:[[0,.02,.02,.02,-.1,.8],[1,.28,.28,.24,-.08,.8],[2.8,.52,.55,.45,-.04,.75],[4.8,.66,.7,.55,0,.7],[7,.8,.82,.6,0,.6],[10,1.0,.78,.55,0,.45],[14,1.15,.72,.5,0,.4],[17.5,1.05,.62,.48,0,.42],[20,.62,.5,.42,0,.6],[21.5,.32,.3,.25,0,.7],[22.6,.12,.12,.1,0,.8]],
+      canopy:{ x:6.2, z:.74, len:3.8, w:.42, h:.44 },
+      intakes:[{ y:-1.15, pe:.35, st:[[7.2,.46,.55,-.35],[9,.5,.56,-.35],[13,.55,.55,-.32],[17,.55,.55,-.3],[20.8,.52,.52,-.3]] },
+               { y:1.15, pe:.35, st:[[7.2,.46,.55,-.35],[9,.5,.56,-.35],[13,.55,.55,-.32],[17,.55,.55,-.3],[20.8,.52,.52,-.3]] }],
+      pods:[{ y:-1.85, st:[[15.5,.05,.05,.05,-.05,.6],[16.5,.2,.2,.18,-.05,.6],[19,.22,.22,.2,-.05,.6],[22,.18,.18,.16,-.05,.6],[22.4,.05,.05,.05,-.05,.6]] },
+            { y:1.85, st:[[15.5,.05,.05,.05,-.05,.6],[16.5,.2,.2,.18,-.05,.6],[19,.22,.22,.2,-.05,.6],[22,.18,.18,.16,-.05,.6],[22.4,.05,.05,.05,-.05,.6]] }],
+      nozzles:[{ y:-1.15, z:-.3, x0:20.75, x1:21.9, r0:.53, r1:.46 },{ y:1.15, z:-.3, x0:20.75, x1:21.9, r0:.53, r1:.46 }],
+      lex:[[8,.95],[10.5,1.9],[12.8,2.4],[14.55,2.6]],
+      htail:{ rootY:2.0, tipY:3.9, rootX:19.9, tipX:21.1, rootC:2.5, tipC:1.2, z:-.2, dihedral:0, pivot:.4, tc:.04, gain:-1 },
       canard:{ rootY:.75, tipY:3.0, rootX:6.2, tipX:7.4, rootC:2.0, tipC:.8, z:.25, dihedral:0, pivot:.4, tc:.04, gain:.6 },
-      vtails:[{ y:-1.55, cant:-15, rootX:16.9, rootZ:.55, rootC:3.8, tipX:19.7, tipZ:3.6, tipC:1.1, tc:.05 },
-              { y:1.55, cant:15, rootX:16.9, rootZ:.55, rootC:3.8, tipX:19.7, tipZ:3.6, tipC:1.1, tc:.05 }],
-      profile:[[0,0],[2,.45],[4,.7],[4.4,.76],[6,1.36],[7.8,1.0],[12,.95],[16.6,.9],[19.7,3.6],[20.8,3.6],[21.2,.82],[20.75,.62],[22.6,.52],[22.6,-.08],[20.75,-.82],[18,-.95],[9,-.95],[7.2,-.92],[7.2,-.3],[4,-.58],[2,-.4]],
-      nozzleProfile:[[20.75,.62],[22.6,.52],[22.6,-.08],[20.75,-.82]]
+      vtails:[{ y:-1.85, cant:-15, rootX:16.9, rootZ:.2, rootC:3.8, tipX:19.7, tipZ:3.6, tipC:1.1, tc:.05 },
+              { y:1.85, cant:15, rootX:16.9, rootZ:.2, rootC:3.8, tipX:19.7, tipZ:3.6, tipC:1.1, tc:.05 }],
+      profile:[[0,-.1],[2,.4],[4,.68],[4.4,.74],[6,1.36],[7.8,1.0],[12,.92],[16.6,.8],[19.7,3.6],[20.8,3.6],[21.2,.6],[20.75,.62],[21.9,.52],[22.6,.12],[22.6,-.1],[21.9,-.08],[20.75,-.82],[18,-.85],[9,-.9],[7.2,-.9],[7.2,-.3],[4,-.56],[2,-.38]],
+      nozzleProfile:[[20.75,.62],[21.9,.52],[21.9,-.08],[20.75,-.82]]
     },
     intro:[
       'The Sukhoi Su-47 (S-37 Berkut) first flew on 25 September 1997. Only one was built. It was a flying testbed for a <strong>forward-swept composite wing</strong>, a layout that loads the inboard wing first and keeps the tips flying at high angle of attack, at the cost of strong aeroelastic twisting loads.',
@@ -1405,14 +1384,7 @@ const AIRCRAFT = {
       ['Engines','93 / 152 kN each','D-30F6, dry / afterburning. Lapse ∝ σ<sup>0.7</sup>.'],
       ['Speed limits','1,400 km/h EAS, M 1.6','Assumed from the Su-27 family; Su-47 limits are unpublished. Flaps down: 400 km/h EAS.']
     ],
-    sources:'Su-47 performance limits and airfoil data are not published; values marked as estimates come from the Su-27 family and three-view measurements.',
-    roadmap:[
-      ['Wing and flaperon geometry','Planform, section and flaperon cut-outs modeled in SOLIDWORKS from published dimensions and a three-view.','mute','Later'],
-      ['Analytical baseline','The model running on this page.','ok','Live'],
-      ['Flow Simulation sweep','External-flow parametric study over angle of attack, flaperon, Mach and altitude.','mute','Planned'],
-      ['Results on the 3D model','CFD surface fields mapped onto the exported model.','mute','Planned'],
-      ['Validation','CFD lift slope and drag polar compared against the analytical model.','mute','Planned']
-    ]
+    sources:'Su-47 performance limits and airfoil data are not published; values marked as estimates come from the Su-27 family and three-view measurements.'
   }
 };
 
@@ -1880,7 +1852,6 @@ function renderAircraftText(){
   $('eq-cm').innerHTML = AC.tables
     ? 'C<sub>m</sub>(α, δ<sub>e</sub>) + C<sub>Z</sub>·(0.35 − x<sub>cg</sub>) + C<sub>mδf</sub>·δ<sub>f</sub> = 0   (trim)\nC<sub>L</sub> = −C<sub>Z</sub>cos α + C<sub>X</sub>sin α   (NASA tables)\nC<sub>D</sub> = −C<sub>X</sub>cos α − C<sub>Z</sub>sin α\nT = T(lever, h, M)             (engine tables)'
     : 'C<sub>m</sub> = C<sub>m0</sub> + C<sub>mα</sub>·α + C<sub>mδe</sub>·δ<sub>e</sub> + C<sub>mδf</sub>·δ<sub>f</sub> = 0   (pitch trim)';
-  $('roadmap-list').innerHTML = AC.roadmap.map((s, i) => `<li><span class="n">${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div><span class="chip ${s[2]}">${s[3]}</span></li>`).join('');
   $('thr-eng').textContent = AC.engine;
   const g = MILPCT();
   $('thr-ab').style.left = g + '%'; $('thr-mil').style.left = g + '%';
@@ -2312,7 +2283,7 @@ document.querySelectorAll('[data-units]').forEach(b => b.setAttribute('aria-pres
     : `<span class="plink todo" title="Link to be added">${label}<em>to be added</em></span>`;
   el.innerHTML = item(PROFILE_LINKS.linkedin, 'LinkedIn', '↗') + item(PROFILE_LINKS.resume, 'Résumé PDF', '↗');
 })();
-selectAircraft(AIRCRAFT[(location.hash || '').slice(1)] ? location.hash.slice(1) : 'f16', true);
+selectAircraft(AIRCRAFT[(location.hash || '').slice(1)] ? location.hash.slice(1) : 'f15', true);
 
 </script>
 <script>
@@ -2382,9 +2353,9 @@ window.VIEW3D = (() => {
     }
     out.push(st[st.length-1].slice()); return out;
   }
-  function loft(st, yOff, nRad, capFront){ // st rows [x, halfWidth, top, bottom, zc]
-    const rows = catmull(st, 8), n = nRad, pe = 2/2.5, pos = [], idx = [];
-    rows.forEach(r => { for (let k = 0; k <= n; k++){ const th = 2*Math.PI*k/n, c = Math.cos(th), s = Math.sin(th);
+  function loft(st, yOff, nRad, capFront){ // st rows [x, halfWidth, top, bottom, zc, squareness exponent]
+    const rows = catmull(st.map(r => [r[0], r[1], r[2], r[3], r[4] || 0, r[5] || 0.8]), 8), n = nRad, pos = [], idx = [];
+    rows.forEach(r => { const pe = r[5]; for (let k = 0; k <= n; k++){ const th = 2*Math.PI*k/n, c = Math.cos(th), s = Math.sin(th);
       const y = yOff + r[1]*Math.sign(c)*Math.pow(Math.abs(c), pe), z = (r[4]||0) + (s >= 0 ? r[2] : r[3])*Math.sign(s)*Math.pow(Math.abs(s), pe);
       const v = T3(r[0], y, z); pos.push(v.x, v.y, v.z); } });
     for (let i = 0; i < rows.length - 1; i++) for (let k = 0; k < n; k++){ const a = i*(n+1) + k, b = a + n + 1; idx.push(a, a+1, b, b, a+1, b+1); }
@@ -2450,16 +2421,21 @@ window.VIEW3D = (() => {
   function buildStatic(){
     root.remove(gStatic); dispose(gStatic); gStatic = new THREE.Group(); root.add(gStatic);
     const M = AC.model; Lc = AC.length/2;
-    addMesh(gStatic, loft(M.fuse.map(r => [r[0], r[1], r[2], r[3], 0]), 0, 56).geom, MAT.body, false);
+    addMesh(gStatic, loft(M.fuse, 0, 64).geom, MAT.body, false);
+    // tail booms and other closed pods: rows [x, halfWidth, top, bottom, zc, squareness]
+    (M.pods || []).forEach(pd => addMesh(gStatic, loft(pd.st, pd.y, 32).geom, MAT.body, false));
     // canopy
     const cg = new THREE.SphereGeometry(1, 28, 16); const cm = new THREE.Mesh(cg, MAT.canopy);
     cm.scale.set(M.canopy.w, M.canopy.h, M.canopy.len/2); cm.position.copy(T3(M.canopy.x, 0, M.canopy.z)); gStatic.add(cm);
     // intakes (open fronts)
     M.intakes.forEach(it => {
-      const L = loft(it.st.map(r => [r[0], r[1], r[2], r[2], r[3]]), it.y, 28);
+      const pe = it.pe || 0.8, L = loft(it.st.map(r => [r[0], r[1], r[2], r[2], r[3], pe]), it.y, 40);
       addMesh(gStatic, L.geom, MAT.body, false);
-      const f = it.st[0], disc = new THREE.Mesh(new THREE.CircleGeometry(1, 28), MAT.hole);
-      disc.scale.set(f[1]*0.92, f[2]*0.92, 1); disc.position.copy(T3(f[0] + 0.05, it.y, f[3])); gStatic.add(disc);
+      const f = it.st[0], sh = new THREE.Shape();
+      for (let k = 0; k <= 40; k++){ const th = 2*Math.PI*k/40, c = Math.cos(th), si = Math.sin(th);
+        const px = Math.sign(c)*Math.pow(Math.abs(c), pe), py = Math.sign(si)*Math.pow(Math.abs(si), pe); k ? sh.lineTo(px, py) : sh.moveTo(px, py); }
+      const disc = new THREE.Mesh(new THREE.ShapeGeometry(sh), MAT.hole);
+      disc.scale.set(f[1]*0.9, f[2]*0.9, 1); disc.position.copy(T3(f[0] + 0.06, it.y, f[3])); gStatic.add(disc);
     });
     // nozzles
     M.nozzles.forEach(nz => {
@@ -2992,7 +2968,7 @@ if (LAST) renderSheet(LAST.inp, LAST.r);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('motion');
   const SEL = ['#about > h2', '#about .hire', '.quals li', '#projects > h2', '.toc li', '.ptabs', '.titleblock', '.intro-text p', '.specs > div', '.sim',
-               '#method details.method > summary', '#roadmap details > summary', '.steps li', 'footer'];
+               '#method details.method > summary', '.steps li', 'footer'];
   const clamp = v => Math.max(0, Math.min(1, v)), ease = t => 1 - Math.pow(1 - t, 3);
   function run(){
     raf = 0;
