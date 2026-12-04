@@ -751,7 +751,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 @media (min-width:1240px){ .viz{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
 .thr-gates .mil{transform:translateX(calc(-100% - 6px))!important}
 
-/* ---------- P-01 radar project write-up ---------- */
+/* ---------- project write-ups (Baja P-01, Radar P-02) ---------- */
 .radar{gap:var(--s-5)}
 .radar .titleblock h3{font-family:var(--font-display);font-size:clamp(26px,3.6vw,36px);font-weight:700;text-transform:uppercase;line-height:1.1;margin:0}
 .rblock{display:flex;flex-direction:column;gap:var(--s-3)}
@@ -819,11 +819,12 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 <nav class="srail" id="srail" aria-label="Jump to section">
   <a href="#about" data-sec="about"><span class="code">01</span><span class="lbl">About</span></a>
   <a href="#projects" data-sec="projects"><span class="code">02</span><span class="lbl">Projects</span></a>
-  <a href="#radar" data-sec="radar"><span class="code">03</span><span class="lbl">Radar</span></a>
-  <a href="#study" data-sec="study"><span class="code">04</span><span class="lbl">Study</span></a>
-  <a href="#sim" data-sec="sim"><span class="code">05</span><span class="lbl">Flight data</span></a>
-  <a href="#viz" data-sec="viz"><span class="code">06</span><span class="lbl">Forces &amp; flow</span></a>
-  <a href="#method" data-sec="method"><span class="code">07</span><span class="lbl">Method</span></a>
+  <a href="#baja" data-sec="baja"><span class="code">03</span><span class="lbl">Baja</span></a>
+  <a href="#radar" data-sec="radar"><span class="code">04</span><span class="lbl">Radar</span></a>
+  <a href="#study" data-sec="study"><span class="code">05</span><span class="lbl">Study</span></a>
+  <a href="#sim" data-sec="sim"><span class="code">06</span><span class="lbl">Flight data</span></a>
+  <a href="#viz" data-sec="viz"><span class="code">07</span><span class="lbl">Forces &amp; flow</span></a>
+  <a href="#method" data-sec="method"><span class="code">08</span><span class="lbl">Method</span></a>
 </nav>
 
 <div class="wrap">
@@ -843,6 +844,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#baja">Baja</a>
       <a href="#radar">Radar</a>
       <a href="#study">Wing studies</a>
     </nav>
@@ -866,8 +868,16 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     <h2 id="projects-title">Projects</h2>
     <ol class="toc">
       <li>
-        <a href="#radar">
+        <a href="#baja">
           <span class="no">P-01</span>
+          <span class="t"><strong>SAE Baja: 2027 OC cart</strong><span>Design lead · 4130 chromoly frame · SOLIDWORKS weldment · $20k budget</span></span>
+          <span class="chip hot">In progress</span>
+          <span class="go" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li>
+        <a href="#radar">
+          <span class="no">P-02</span>
           <span class="t"><strong>Radar + IR lock human tracking</strong><span>mmWave radar · IR rangefinder turret · ESP32 · Python live map</span></span>
           <span class="chip hot">In development</span>
           <span class="go" aria-hidden="true">↓</span>
@@ -875,7 +885,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       </li>
       <li>
         <a href="#larry">
-          <span class="no">P-02</span>
+          <span class="no">P-03</span>
           <span class="t"><strong>Larry</strong><span>Personal assistant ecosystem · starting with a robot arm</span></span>
           <span class="chip mute">Concept</span>
           <span class="go" aria-hidden="true">↓</span>
@@ -883,7 +893,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       </li>
       <li>
         <a href="#f15">
-          <span class="no">P-03</span>
+          <span class="no">P-04</span>
           <span class="t"><strong>F-15A Eagle wing study</strong><span>SOLIDWORKS · Flow Simulation · Aerodynamics · 3D web simulator</span></span>
           <span class="chip mute">Planned</span>
           <span class="go" aria-hidden="true">↓</span>
@@ -891,7 +901,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       </li>
       <li>
         <a href="#f16">
-          <span class="no">P-04</span>
+          <span class="no">P-05</span>
           <span class="t"><strong>F-16 Fighting Falcon wing study</strong><span>SOLIDWORKS · Flow Simulation · Aerodynamics · 3D web simulator</span></span>
           <span class="chip hot">In progress</span>
           <span class="go" aria-hidden="true">↓</span>
@@ -899,7 +909,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       </li>
       <li>
         <a href="#su47">
-          <span class="no">P-05</span>
+          <span class="no">P-06</span>
           <span class="t"><strong>Su-47 Berkut forward-swept wing study</strong><span>SOLIDWORKS · Flow Simulation · Forward-swept aerodynamics</span></span>
           <span class="chip mute">Later project</span>
           <span class="go" aria-hidden="true">↓</span>
@@ -908,8 +918,62 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     </ol>
   </section>
 
+  <section class="section radar baja" id="baja" aria-labelledby="baja-title">
+    <h2 id="baja-title">P-01 · SAE Baja</h2>
+
+    <div class="titleblock frame">
+      <div><span class="k">Title</span><h3>2027 OC Baja Cart</h3></div>
+      <div><span class="k">Role</span><span class="v">Design lead</span></div>
+      <div><span class="k">Dates</span><span class="v">Jan 2026 – Apr 2027</span></div>
+      <div><span class="k">Status</span><span class="status"><span class="chip hot">In progress</span></span></div>
+    </div>
+
+    <div class="rproblem frame">
+      <span class="eyebrow">Overview</span>
+      <h3>Oklahoma Christian University SAE Baja team</h3>
+      <p class="rlead">SAE Baja is a collegiate design competition where student teams design, build and race a single-seat off-road vehicle. I lead the development and design of <strong>Oklahoma Christian University's 2027 Baja cart</strong>.</p>
+      <p>Alongside the design work, I manage and distribute the team's <strong>$20k budget</strong> for all cart components, and I document the program's developments and data and present them to faculty every week.</p>
+    </div>
+
+    <div class="rblock">
+      <h3>Results so far</h3>
+      <ul class="quals">
+        <li><strong>Schedule:</strong> improved all deliverable dates by 3 to 6 months compared with previous years.</li>
+        <li><strong>Budget:</strong> managed and distributed a $20k budget for all cart components.</li>
+        <li><strong>Reporting:</strong> weekly documentation and presentations of all developments and data to faculty.</li>
+      </ul>
+    </div>
+
+    <div class="rblock">
+      <h3>Frame design</h3>
+      <p>I modelled the 2027 frame and roll cage myself in <strong>SOLIDWORKS</strong> as a weldment, using 3D sketches and structural members, and checked the cage against the SAE rulebook roll cage template with a clearance model. The frame is built from <strong>4130 chromoly round tube</strong>, 1.25&Prime; OD with a 0.095&Prime; wall.</p>
+      <p>To plan fabrication, I exported the SOLIDWORKS weldment cut list and laid the tubes out on stock lengths with kerf and end-trim allowances, so the team can cut from one shared, color-coded plan. The final plan fits the frame on <strong>8 ft sticks</strong>.</p>
+    </div>
+
+    <div class="rblock">
+      <h3>Competition photos</h3>
+      <p>OC's 2026 car, #172, at competition. The 2027 cart is the next car in this program.</p>
+      <div class="rgal">
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-obstacle.jpg" alt="Oklahoma Christian Baja car number 172 working through a rocky dirt obstacle at competition, with course workers beside it" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. B.1</span>Car #172 on a course obstacle, 2026 competition</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-accel.jpg" alt="Oklahoma Christian Baja car number 172 on the start line of the acceleration event" loading="lazy" width="480" height="360"></div><figcaption><span class="fno">Fig. B.2</span>Car #172 at the acceleration event, 2026 competition</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="rblock">
+      <h3>Specifications</h3>
+      <dl class="specs">
+        <div><dt>Competition</dt><dd>SAE Baja</dd></div>
+        <div><dt>Role</dt><dd>Design lead, 2027 cart</dd></div>
+        <div><dt>Frame material</dt><dd>4130 chromoly round tube</dd></div>
+        <div><dt>Tube size</dt><dd>1.25&Prime; OD × 0.095&Prime; wall</dd></div>
+        <div><dt>CAD</dt><dd>SOLIDWORKS weldment</dd></div>
+        <div><dt>Component budget</dt><dd>$20k</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section radar" id="radar" aria-labelledby="radar-title">
-    <h2 id="radar-title">P-01 · Radar</h2>
+    <h2 id="radar-title">P-02 · Radar</h2>
 
     <div class="titleblock frame">
       <div><span class="k">Title</span><h3>&ldquo;The Eye&rdquo;</h3></div>
@@ -1031,7 +1095,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
   </section>
 
   <section class="section" id="larry" aria-labelledby="larry-title">
-    <h2 id="larry-title">P-02 · Larry</h2>
+    <h2 id="larry-title">P-03 · Larry</h2>
     <div class="titleblock frame">
       <div><span class="k">Title</span><h3>Larry</h3></div>
       <div><span class="k">Drawn</span><span class="v">J. Francis</span></div>
@@ -1049,9 +1113,9 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
   <div class="simzone">
   <section class="study" id="study" aria-labelledby="tb-title">
     <div class="ptabs" role="tablist" aria-label="Aircraft studies">
-      <button type="button" role="tab" id="ptab-f15" data-ac="f15" aria-selected="true"><span class="pn">P-03</span>F-15A Eagle</button>
-      <button type="button" role="tab" id="ptab-f16" data-ac="f16" aria-selected="false"><span class="pn">P-04</span>F-16 Fighting Falcon</button>
-      <button type="button" role="tab" id="ptab-su47" data-ac="su47" aria-selected="false"><span class="pn">P-05</span>Su-47 Berkut</button>
+      <button type="button" role="tab" id="ptab-f15" data-ac="f15" aria-selected="true"><span class="pn">P-04</span>F-15A Eagle</button>
+      <button type="button" role="tab" id="ptab-f16" data-ac="f16" aria-selected="false"><span class="pn">P-05</span>F-16 Fighting Falcon</button>
+      <button type="button" role="tab" id="ptab-su47" data-ac="su47" aria-selected="false"><span class="pn">P-06</span>Su-47 Berkut</button>
     </div>
 
     <div class="titleblock frame">
