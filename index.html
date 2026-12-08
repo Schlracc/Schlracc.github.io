@@ -816,6 +816,15 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 .rgal.vdemo{grid-template-columns:minmax(0,3.16fr) minmax(0,1fr)}
 @media (max-width:700px){ .rgal.vdemo{grid-template-columns:minmax(0,1fr)} .rgal.vdemo .vid.tall{max-width:360px;margin-inline:auto;width:100%} }
 .rfig-img.vid{aspect-ratio:16/9;background:#000}
+.cwfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:700px){ .cwfig{grid-template-columns:minmax(0,1fr)} }
+.cwfig .rfig-img{aspect-ratio:464/457;background:#e9ecf2}
+.cwfig .rfig-img img{object-fit:contain}
+.tleg{display:flex;flex-direction:column;gap:12px;padding:4px 6px;font-size:14px;color:var(--ink-2)}
+.tleg h4{margin:0;font:600 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tleg .row{display:flex;align-items:center;gap:10px}
+.tleg .sw{display:inline-flex;flex:none;width:44px;height:18px;border-radius:2px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.tleg .sw i{flex:1}
 .rfig-img.vid.tall{aspect-ratio:9/16}
 .rfig-img.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .rfig-img.cad{aspect-ratio:3/2;background:#e9ecf2}
@@ -869,10 +878,10 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
     <div class="hire" id="intro">
       <span class="eyebrow">Why you should hire me:</span>
       <ul class="quals">
+        <li>Radar systems and signals experience</li>
         <li>Oilfield mechanical failure analysis</li>
-        <li>SOLIDWORKS Simulation and FEA experience</li>
-        <li>CSWA certified (Certified SOLIDWORKS Associate)</li>
-        <li>SOLIDWORKS drawing standards, trained by a licensed PE</li>
+        <li>CSWA certified (Certified SOLIDWORKS Associate) with SOLIDWORKS Simulation and FEA experience</li>
+        <li>Trained by a PE on SOLIDWORKS drawings; produced PE-signed drawings delivered to multiple real clients</li>
         <li>CFD analysis and simulation-driven design</li>
       </ul>
     </div>
@@ -884,7 +893,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <li>
         <a href="#baja">
           <span class="no">P-01</span>
-          <span class="t"><strong>SAE Baja: 2027 OC cart</strong><span>Design lead · 4130 chromoly frame · SOLIDWORKS weldment · $20k budget</span></span>
+          <span class="t"><strong>SAE Baja: 2027 OC cart</strong><span>Frame design member · High-performance 4WD off-road car · 4130 chromoly frame · SOLIDWORKS weldment · $20k budget</span></span>
           <span class="chip hot">In progress</span>
           <span class="go" aria-hidden="true">↓</span>
         </a>
@@ -942,19 +951,12 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <div><span class="k">Status</span><span class="status"><span class="chip hot">In progress</span></span></div>
     </div>
 
-    <div class="rproblem frame">
-      <span class="eyebrow">Overview</span>
-      <h3>Oklahoma Christian University SAE Baja team</h3>
-      <p class="rlead">SAE Baja is a collegiate design competition where student teams design, build and race a single-seat off-road vehicle. I lead the development and design of <strong>Oklahoma Christian University's 2027 Baja cart</strong>.</p>
-      <p>Alongside the design work, I manage and distribute the team's <strong>$20k budget</strong> for all cart components, and I document the program's developments and data and present them to faculty every week.</p>
-    </div>
-
     <div class="rblock">
       <h3>Results so far</h3>
       <ul class="quals">
-        <li><strong>Size:</strong> designed one of the smallest 4WD Baja carts produced by OC.</li>
-        <li><strong>Budget:</strong> managed and distributed a $20k budget for all cart components.</li>
-        <li><strong>Reporting:</strong> weekly documentation and presentations of all developments and data to faculty.</li>
+        <li><strong>Roll cage:</strong> completed.</li>
+        <li><strong>Business presentation:</strong> completed.</li>
+        <li><strong>Registration:</strong> completed.</li>
       </ul>
     </div>
 
@@ -968,7 +970,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 
     <div class="rblock">
       <h3>Frame design</h3>
-      <p>I modelled the 2027 frame and roll cage myself in <strong>SOLIDWORKS</strong> as a weldment, using 3D sketches and structural members, and checked the cage against the SAE rulebook roll cage template with a clearance model. The frame is built from <strong>4130 chromoly round tube</strong>, 1.25&Prime; OD with a 0.095&Prime; wall.</p>
+      <p>I modelled the 2027 frame and roll cage myself in <strong>SOLIDWORKS</strong> as a weldment, using 3D sketches and structural members, and checked the cage against the SAE rulebook roll cage template with a clearance model. The frame is built from <strong>4130 chromoly round tube</strong>: 1.25&Prime; OD &times; 0.095&Prime; wall for the primary members, and 1.0&Prime; OD with a 0.065&Prime; or 0.058&Prime; wall for the secondary members.</p>
       <div class="rgal solo big">
         <figure class="rfig"><div class="rfig-img cad fv"><img src="img/baja/frame-2027-fourview.jpg" alt="SOLIDWORKS four-view of the 2027 frame model: front, left side, top and isometric views of the tube frame" loading="lazy" width="1800" height="1061"></div><figcaption><span class="fno">Fig. B.2</span>SOLIDWORKS model of the 2027 frame: front, left, top and isometric views</figcaption></figure>
       </div>
@@ -980,9 +982,12 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <div class="rgal solo">
         <figure class="rfig"><div class="rfig-img cad"><img src="img/baja/frame-2027-cutplan.jpg" alt="Color-coded side view of the 2027 frame: main members in blue, green and tan tubes, and one red member with the note Don't cut the red" loading="lazy" width="1550" height="1040"></div><figcaption><span class="fno">Fig. B.5</span>Color-coded frame layout for the team's cut plan, with a note not to cut the red member</figcaption></figure>
       </div>
+      <div class="rgal solo big">
+        <figure class="rfig"><div class="cwfig"><div class="rfig-img cad"><img src="img/baja/frame-2027-color-iso.jpg" alt="Isometric SOLIDWORKS render of the 2027 frame colored by tube type: primary members in blue, secondary members in green, tan and red" loading="lazy" width="464" height="457"></div><div class="tleg" aria-label="Tube legend"><h4>Primary</h4><div class="row"><span class="sw"><i style="background:#4f4f9e"></i></span>4130 CDS chromoly, 1.25&Prime; &times; 0.095&Prime;</div><h4>Secondary</h4><div class="row"><span class="sw"><i style="background:#14a514"></i></span>4130 CD chromoly, 1.0&Prime; &times; 0.065&Prime;</div><div class="row"><span class="sw"><i style="background:#c49a6c"></i><i style="background:#8b0000"></i></span>4130 CD chromoly, 1.0&Prime; &times; 0.058&Prime;</div></div></div><figcaption><span class="fno">Fig. B.6</span>2027 frame colored by tube type, with the tube-size legend</figcaption></figure>
+      </div>
       <div class="rgal pair">
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/frame-2027-side.jpg" alt="The 2027 OC Baja frame on a welding table in the school shop: front and main roll hoops joined by the roof members, with a Kirkey racing seat set inside on wood blocks" loading="lazy" width="1600" height="1200"></div><figcaption><span class="fno">Fig. B.6</span>2027 frame on the welding table in the OC shop, with the driver's seat set in place</figcaption></figure>
-        <figure class="rfig"><div class="rfig-img fill tall"><img src="img/baja/frame-2027-front.jpg" alt="Front view of the 2027 OC Baja frame on the welding table, showing the roll hoops, roof members and lower frame rails around the seat" loading="lazy" width="1200" height="1600"></div><figcaption><span class="fno">Fig. B.7</span>2027 frame from the front</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/frame-2027-side.jpg" alt="The 2027 OC Baja frame on a welding table in the school shop: front and main roll hoops joined by the roof members, with a Kirkey racing seat set inside on wood blocks" loading="lazy" width="1600" height="1200"></div><figcaption><span class="fno">Fig. B.7</span>2027 frame on the welding table in the OC shop, with the driver's seat set in place</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill tall"><img src="img/baja/frame-2027-front.jpg" alt="Front view of the 2027 OC Baja frame on the welding table, showing the roll hoops, roof members and lower frame rails around the seat" loading="lazy" width="1200" height="1600"></div><figcaption><span class="fno">Fig. B.8</span>2027 frame from the front</figcaption></figure>
       </div>
     </div>
 
@@ -990,8 +995,8 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <h3>2026 OC team at competition</h3>
       <p>These photos are from the <strong>spring 2026 competition</strong> and show OC's 2026 team and car, #172. I went as a spectator to prepare for leading my own team's 2027 cart.</p>
       <div class="rgal">
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-obstacle.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, working through a rocky dirt obstacle at competition, with course workers beside it" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. B.8</span>2026 OC team: car #172 on a course obstacle</figcaption></figure>
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-accel.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, at the start line of a dynamic event" loading="lazy" width="480" height="360"></div><figcaption><span class="fno">Fig. B.9</span>2026 OC team: car #172 at the start line</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-obstacle.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, working through a rocky dirt obstacle at competition, with course workers beside it" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. B.9</span>2026 OC team: car #172 on a course obstacle</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-accel.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, at the start line of a dynamic event" loading="lazy" width="480" height="360"></div><figcaption><span class="fno">Fig. B.10</span>2026 OC team: car #172 at the start line</figcaption></figure>
       </div>
     </div>
 
@@ -1001,7 +1006,7 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
         <div><dt>Competition</dt><dd>SAE Baja</dd></div>
         <div><dt>Role</dt><dd>Design lead, 2027 cart</dd></div>
         <div><dt>Frame material</dt><dd>4130 chromoly round tube</dd></div>
-        <div><dt>Tube size</dt><dd>1.25&Prime; OD × 0.095&Prime; wall</dd></div>
+        <div><dt>Tube size</dt><dd>1.25&Prime; &times; 0.095&Prime; primary; 1.0&Prime; &times; 0.065&Prime; and 1.0&Prime; &times; 0.058&Prime; secondary</dd></div>
         <div><dt>CAD</dt><dd>SOLIDWORKS weldment</dd></div>
         <div><dt>Component budget</dt><dd>$20k</dd></div>
       </dl>
