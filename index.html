@@ -810,6 +810,9 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 .rfig-img img{width:100%;height:100%;display:block}
 .rfig-img.fill img{object-fit:cover}
 .rfig-img.fit img{object-fit:contain;padding:6px}
+.rgal.pair{grid-template-columns:minmax(0,16fr) minmax(0,9fr)}
+@media (max-width:700px){ .rgal.pair{grid-template-columns:minmax(0,1fr)} }
+.rfig-img.tall{aspect-ratio:3/4}
 .rfig figcaption{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--ink-2);padding:0 2px}
 .rfig .fno{font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-hi);white-space:nowrap}
 @media (max-width:700px){ .rproblem{padding:var(--s-5) var(--s-4)} }
@@ -948,14 +951,18 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <h3>Frame design</h3>
       <p>I modelled the 2027 frame and roll cage myself in <strong>SOLIDWORKS</strong> as a weldment, using 3D sketches and structural members, and checked the cage against the SAE rulebook roll cage template with a clearance model. The frame is built from <strong>4130 chromoly round tube</strong>, 1.25&Prime; OD with a 0.095&Prime; wall.</p>
       <p>To plan fabrication, I exported the SOLIDWORKS weldment cut list and laid the tubes out on stock lengths with kerf and end-trim allowances, so the team can cut from one shared, color-coded plan. The final plan fits the frame on <strong>8 ft sticks</strong>.</p>
+      <div class="rgal pair">
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/frame-2027-side.jpg" alt="The 2027 OC Baja frame on a welding table in the school shop: front and main roll hoops joined by the roof members, with a Kirkey racing seat set inside on wood blocks" loading="lazy" width="1600" height="1200"></div><figcaption><span class="fno">Fig. B.1</span>2027 frame on the welding table in the OC shop, with the driver's seat set in place</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill tall"><img src="img/baja/frame-2027-front.jpg" alt="Front view of the 2027 OC Baja frame on the welding table, showing the roll hoops, roof members and lower frame rails around the seat" loading="lazy" width="1200" height="1600"></div><figcaption><span class="fno">Fig. B.2</span>2027 frame from the front</figcaption></figure>
+      </div>
     </div>
 
     <div class="rblock">
       <h3>2026 OC team at competition</h3>
       <p>These photos are from the <strong>spring 2026 competition</strong> and show OC's 2026 team and car, #172. I went as a spectator to prepare for leading my own team's 2027 cart.</p>
       <div class="rgal">
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-obstacle.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, working through a rocky dirt obstacle at competition, with course workers beside it" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. B.1</span>2026 OC team: car #172 on a course obstacle</figcaption></figure>
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-accel.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, at the start line of a dynamic event" loading="lazy" width="480" height="360"></div><figcaption><span class="fno">Fig. B.2</span>2026 OC team: car #172 at the start line</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-obstacle.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, working through a rocky dirt obstacle at competition, with course workers beside it" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. B.3</span>2026 OC team: car #172 on a course obstacle</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-accel.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, at the start line of a dynamic event" loading="lazy" width="480" height="360"></div><figcaption><span class="fno">Fig. B.4</span>2026 OC team: car #172 at the start line</figcaption></figure>
       </div>
     </div>
 
@@ -1078,15 +1085,6 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
         <li><span class="n">2</span><div><h3>V4 designs</h3><p>Design the four-radar version in SOLIDWORKS: two upside-down T pairs on an angled front face for wider coverage with no blind spot in front.</p></div><span class="chip mute">Planned</span></li>
         <li><span class="n">3</span><div><h3>Smart target selection</h3><p>Today the Eye locks onto the closest moving person, and a joystick lets the operator pick a different target. Smarter, automatic selection of who to track is the next software step. Details to follow.</p></div><span class="chip mute">Planned</span></li>
       </ol>
-    </div>
-
-    <div class="rblock">
-      <h3>2026 OC team at competition</h3>
-      <p>These photos are from the <strong>spring 2026 competition</strong> and show OC's 2026 team and car, #172. I went as a spectator to prepare for leading my own team's 2027 cart.</p>
-      <div class="rgal">
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-obstacle.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, working through a rocky dirt obstacle at competition, with course workers beside it" loading="lazy" width="1200" height="900"></div><figcaption><span class="fno">Fig. B.1</span>2026 OC team: car #172 on a course obstacle</figcaption></figure>
-        <figure class="rfig"><div class="rfig-img fill"><img src="img/baja/comp-2026-accel.jpg" alt="Oklahoma Christian's 2026 Baja car, number 172, at the start line of a dynamic event" loading="lazy" width="480" height="360"></div><figcaption><span class="fno">Fig. B.2</span>2026 OC team: car #172 at the start line</figcaption></figure>
-      </div>
     </div>
 
     <div class="rblock">
