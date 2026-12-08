@@ -813,6 +813,11 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
 .rgal.pair{grid-template-columns:minmax(0,16fr) minmax(0,9fr)}
 @media (max-width:700px){ .rgal.pair{grid-template-columns:minmax(0,1fr)} }
 .rfig-img.tall{aspect-ratio:3/4}
+.rgal.vdemo{grid-template-columns:minmax(0,3.16fr) minmax(0,1fr)}
+@media (max-width:700px){ .rgal.vdemo{grid-template-columns:minmax(0,1fr)} .rgal.vdemo .vid.tall{max-width:360px;margin-inline:auto;width:100%} }
+.rfig-img.vid{aspect-ratio:16/9;background:#000}
+.rfig-img.vid.tall{aspect-ratio:9/16}
+.rfig-img.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .rfig-img.cad{aspect-ratio:3/2;background:#e9ecf2}
 .rfig-img.cad img{object-fit:contain}
 .rgal.solo{grid-template-columns:minmax(0,680px)}
@@ -1018,6 +1023,15 @@ details[open] > .method-body,details[open] > .cols,details[open] > .sheet-wrap{a
       <h3>Radar detection, laser-ranged tracking</h3>
       <p class="rlead">The Eye pairs <strong>24 GHz millimetre-wave radar</strong> with an <strong>infrared laser rangefinder</strong> carried on a motorised pan and tilt turret. The radar continuously surveys the area, detecting people and reporting their range, bearing and speed. The turret then aims the laser at a selected person and measures their distance to within a few centimetres, many times a second.</p>
       <p>The two sensors work as a pair. The radar (HLK-LD2450) gives wide-area awareness of everyone in its field of view, and the laser (Benewake TF-Luna) gives a narrow, precise measurement on one target. When the laser loses its target, the radar hands the track back and the turret reacquires it. A second radar mounted upright adds height, so the system can estimate how tall a person is and aim the laser at their upper body.</p>
+    </div>
+
+    <div class="rblock">
+      <h3>Demonstration</h3>
+      <p>Live tests of the system on the Eye C3 test screen: the radar array picks up a person and marks them as a red target on the live map as they move.</p>
+      <div class="rgal vdemo">
+        <figure class="rfig"><div class="rfig-img vid"><video controls muted playsinline preload="metadata" poster="media/radar/demo-tracking.jpg" aria-label="Radar tracking demo: a person walks across the lab while the live map on the monitor marks them as a target"><source src="media/radar/demo-tracking.mp4" type="video/mp4"></video></div><figcaption><span class="fno">Video R.1</span>Tracking a person walking across the lab</figcaption></figure>
+        <figure class="rfig"><div class="rfig-img vid tall"><video controls muted playsinline preload="metadata" poster="media/radar/demo-bench.jpg" aria-label="Bench demo: the laptop running the Eye C3 test screen with a tracked target"><source src="media/radar/demo-bench.mp4" type="video/mp4"></video></div><figcaption><span class="fno">Video R.2</span>Bench test on the laptop</figcaption></figure>
+      </div>
     </div>
 
     <div class="rblock">
