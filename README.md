@@ -12,7 +12,7 @@ The portfolio is where I document my engineering projects: what each one is for,
 
 | Project | Summary |
 |---|---|
-| **P-01 · SAE Baja: 2027 OC cart** | Design lead for Oklahoma Christian University's 2027 SAE Baja cart: 4130 chromoly frame modelled as a SOLIDWORKS weldment, $20k component budget, deliverables 3 to 6 months ahead of previous years. |
+| **P-01 · SAE Baja: 2027 OC cart** | Design lead for Oklahoma Christian University's 2027 SAE Baja cart: 4130 chromoly frame modelled as a SOLIDWORKS weldment, one of the smallest 4WD carts produced by OC, $20k component budget. |
 | **P-02 · Radar + IR lock human tracking ("The Eye")** | Tracks people through a room using 24 GHz millimetre-wave radar plus an infrared laser rangefinder on a pan and tilt turret, with no cameras. Includes progress reports from the first breadboard to the current design. |
 | **P-03 · Larry** | A long-term personal assistant project, starting with a robot arm. |
 | **P-04 · F-15A Eagle wing study** | Wing aerodynamics on the same in-browser flight-condition simulator, from published data. |
