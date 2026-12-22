@@ -1,0 +1,233 @@
+// Two-part case for the 2.0" ST7789V 240x320 SPI TFT (GMT020-02, 8-pin),
+// landscape, with an ESP32 board, a LiPo cell, a USB-C hole and a 6x6 button.
+//
+//  FRONT CAP: window + bezel. Four solid locating PINS stand on short
+//             standoffs; they pass through the module's mounting holes.
+//  BACK BOX:  plugs into the cap with a friction lip. Four corner pillars
+//             press the module PCB onto the standoffs and take the pin tips.
+//             Holds the board cradle (USB-C lined up with the side hole), the
+//             battery bay and the tactile switch holder.
+//
+// Frame: X = along the 62 mm side, Y = along the 37.25 mm side,
+//        Z = 0 at the front face, increasing toward the back.
+// Render: openscad -D 'part="front"'    -o front_cap.stl st7789_case.scad
+//         openscad -D 'part="back"'     -o back_box.stl  st7789_case.scad
+//         openscad -D 'part="fit_test"' -o fit_test.stl  st7789_case.scad
+
+part = "assembly";      // "front" | "back" | "assembly" | "fit_test"
+
+/* ================= display module (GMT020-02) ================= */
+pcb_x   = 62.00;        // PCB length (+-0.2)
+pcb_y   = 37.25;        // PCB width  (+-0.2)
+pcb_t   = 1.20;
+glass_x = 51.20;        // glass / backlight outline (+-0.1)
+glass_y = 35.70;
+glass_t = 2.20;         // front of glass to front of PCB (+-0.1)
+glass_off_x = 0.20;     // glass centre offset from PCB centre (+X = away from header):
+                        // 5.6 from the header edge, 5.2 from the other
+aa_x    = 40.80;        // active area
+aa_y    = 30.60;
+aa_off_x = -2.56;       // active-area centre offset from PCB centre: the active area
+                        // starts 8.04 from the header edge (a 7.96 ledge at the far end)
+aa_off_y = 0;
+
+// Mounting holes, from GoldenMorning's GMT020-02 drawing:
+//   dia 2.50, centres 58.00 apart along the 62 side (2.0 from each end) and
+//   28.00 apart along the 37.25 side (4.5 / 4.75 from the long edges).
+hole_dx = 58.00;        // hole centre spacing along X
+hole_dy = 28.00;        // hole centre spacing along Y
+hole_d  = 2.50;         // PCB mounting hole diameter
+header_side = -1;       // which short end the 8-pin header is on (-1 = -X, +1 = +X)
+header_depth = 8.7;     // how far header pins stick out of the PCB back (0 if removed)
+
+/* ================= case ================= */
+fit     = 0.30;         // clearance around PCB / parts
+wall    = 2.0;
+front_t = 1.6;
+window_pad = 0.6;       // window larger than the active area, per side
+bevel   = 1.0;
+corner_r = 3.0;
+pin_d   = 2.25;         // solid locating PIN diameter for the 2.5 mm holes (0.125 per side:
+                        // covers the drawing's +-0.1 tolerance and a 0.125 hole offset)
+standoff_d = 4.4;     // kept just clear of the side walls
+pin_tip  = 2.0;         // pin length beyond the PCB back (enters the pillar)
+lip_t    = 1.2;         // friction lip
+lip_len  = 2.0;          // lip stops 3 mm behind the PCB, clear of the 2.5 mm header body
+lip_fit  = 0.15;        // per side; raise to 0.2-0.25 if the box is hard to push in
+cap_extra = 5.0;        // cap wall height behind the PCB back face (lip goes in here)
+
+/* ================= electronics ================= */
+board_l = 21.0;  board_w = 17.8;  board_t = 1.0;   // Seeed XIAO ESP32-S3/C3/C6
+port_h  = 3.3;   port_overhang = 1.0;              // USB-C receptacle
+standoff = 2.0;                                    // back wall to board
+battery = [30, 30, 6];                             // 603030 LiPo (~600 mAh). Max about 31 x 31 here:
+                                                   // the -X corner pillars limit the length
+usb_hole = [12.5, 7.0];
+usb_thin = 1.2;
+btn_x = 20;             // button position along X (over the board, clear of the battery)
+btn_side = 1;           // +1 = +Y long wall, -1 = -Y
+btn_body = 6.0; btn_body_h = 3.5; btn_stem_hole = 4.2; btn_thin = 1.6;
+
+$fn = 48;
+
+/* ================= derived ================= */
+pocket_x = pcb_x + 2*fit;
+pocket_y = pcb_y + 2*fit;
+out_x = pocket_x + 2*wall;
+out_y = pocket_y + 2*wall;
+pcb_front = front_t + glass_t;
+pcb_back  = pcb_front + pcb_t;
+split_z   = pcb_back + cap_extra;              // cap ends / box begins
+// everything behind the header tips (battery & board sit on the back wall)
+z_in   = max(pcb_back + header_depth + 0.8 + battery[2], split_z + 8);
+z_back = z_in + 2.0;
+port_z = z_in - standoff - board_t - port_h/2;
+xi1 = pocket_x/2; xi0 = -pocket_x/2; yi1 = pocket_y/2; yi0 = -pocket_y/2;
+bx1 = xi1 - 0.01;
+bx0 = bx1 - board_l - port_overhang - fit;
+by0 = -board_w/2 - fit; by1 = board_w/2 + fit;
+
+module rbox(x, y, z0, z1, r) {
+    translate([0, 0, z0]) linear_extrude(z1 - z0)
+        offset(r) offset(-r) square([x, y], center = true);
+}
+module holes_at() {
+    for (sx = [-1, 1], sy = [-1, 1]) translate([sx*hole_dx/2, sy*hole_dy/2, 0]) children();
+}
+module cube2(x0, x1, y0, y1, z0, z1) {
+    translate([min(x0,x1), min(y0,y1), min(z0,z1)])
+        cube([abs(x1-x0), abs(y1-y0), abs(z1-z0)]);
+}
+
+/* ---------------- front cap ---------------- */
+module window() {
+    wx = aa_x + 2*window_pad; wy = aa_y + 2*window_pad;
+    translate([aa_off_x, aa_off_y, 0]) {
+        cube2(-wx/2, wx/2, -wy/2, wy/2, -1, front_t + 1);
+        hull() {
+            cube2(-wx/2, wx/2, -wy/2, wy/2, bevel - 0.01, bevel);
+            cube2(-wx/2-bevel, wx/2+bevel, -wy/2-bevel, wy/2+bevel, -0.01, 0);
+        }
+    }
+}
+module front_cap() {
+    difference() {
+        rbox(out_x, out_y, 0, split_z, corner_r);
+        cube2(xi0, xi1, yi0, yi1, front_t, split_z + 1);
+        window();
+    }
+    holes_at() {
+        translate([0, 0, front_t - 0.01]) cylinder(d = standoff_d, h = glass_t + 0.01);
+        // solid locating pin, sized to the PCB hole, with a lead-in chamfer
+        translate([0, 0, pcb_front - 0.01]) cylinder(d = pin_d, h = pcb_t + pin_tip - 0.5 + 0.01);
+        translate([0, 0, pcb_back + pin_tip - 0.5]) cylinder(d1 = pin_d, d2 = pin_d - 0.8, h = 0.5);
+    }
+}
+
+/* ---------------- back box ---------------- */
+module back_box() {
+    lx = pocket_x - 2*lip_fit; ly = pocket_y - 2*lip_fit;
+    difference() {
+        union() {
+            // shell with chamfered back edge
+            hull() {
+                rbox(out_x, out_y, split_z, z_back - 1, corner_r);
+                rbox(out_x - 2, out_y - 2, z_back - 0.01, z_back, corner_r - 1);
+            }
+            // friction lip into the cap, stopping clear of the header body
+            rbox(lx, ly, split_z - lip_len, split_z + 0.01, 0.5);
+        }
+        // inside: under the lip, then full pocket
+        rbox(lx - 2*lip_t, ly - 2*lip_t, split_z - lip_len - 1, split_z + 0.5, 0.5);
+        cube2(xi0, xi1, yi0, yi1, split_z, z_in);
+        // USB-C hole + thinned wall from outside
+        cube2(xi1 - 1, out_x/2 + 1, -usb_hole[0]/2, usb_hole[0]/2, port_z - usb_hole[1]/2, port_z + usb_hole[1]/2);
+        cube2(out_x/2 - (wall - usb_thin), out_x/2 + 1, -usb_hole[0]/2 - 1.2, usb_hole[0]/2 + 1.2,
+              port_z - usb_hole[1]/2 - 1.2, port_z + usb_hole[1]/2 + 1.2);
+        button_cuts();
+    }
+    // clamp pillars: press the PCB onto the standoffs, receive the pin tips
+    // Each pillar is joined to the corner walls. In front of the split it is
+    // trimmed to the lip outline so it slides into the cap without touching it.
+    for (sx = [-1, 1], sy = [-1, 1]) difference() {
+        union() {
+            intersection() {
+                pillar(sx, sy);
+                cube2(-lx/2, lx/2, -ly/2, ly/2, pcb_back, split_z + 0.5);
+            }
+            intersection() {
+                pillar(sx, sy);
+                cube2(-out_x/2, out_x/2, -out_y/2, out_y/2, split_z, z_in + 0.1);
+            }
+        }
+        translate([sx*hole_dx/2, sy*hole_dy/2, pcb_back - 1]) cylinder(d = pin_d + 0.5, h = pin_tip + 1.5);
+    }
+    cradle();
+    battery_fence();
+    button_holder();
+}
+
+module pillar(sx, sy) {
+    hull() {
+        translate([sx*hole_dx/2, sy*hole_dy/2, pcb_back + 0.05]) cylinder(d = standoff_d, h = z_in - pcb_back);
+        translate([sx*(pocket_x/2 + 0.5) - (sx > 0 ? 0.01 : 0), sy*hole_dy/2 - standoff_d/2, pcb_back + 0.05])
+            cube([0.01, standoff_d, z_in - pcb_back]);
+    }
+}
+
+module cradle() {
+    pf = z_in - standoff - board_t;        // board front face
+    for (e = [[by0, by0 + 1.5, by0 - 1.6], [by1 - 1.5, by1, by1 + 1.6]]) {
+        cube2(bx0, bx1, e[0], e[1], z_in - standoff, z_in + 0.1);           // ledge
+        cube2(bx0, bx1, e[2] < e[0] ? e[2] : e[1], e[2] < e[0] ? e[0] : e[2], pf - 1.5, z_in + 0.1);
+    }
+    cube2(bx0 - 1.6, bx0, by0 - 1.6, by1 + 1.6, pf - 1.5, z_in + 0.1);     // end stop
+}
+
+module battery_fence() {
+    L = battery[0] + 2*fit; W = battery[1] + 2*fit;
+    ax1 = bx0 - 1.6 - 1.0; ax0 = ax1 - L;
+    ay0 = -W/2; ay1 = W/2;
+    for (sx = [0, 1], sy = [0, 1]) {
+        xa = sx ? ax1 : ax0; ya = sy ? ay1 : ay0;
+        dx = sx ? 1 : -1;  dy = sy ? 1 : -1;
+        cube2(xa, xa + dx*1.2, ya + dy*1.2, ya - dy*6, z_in - 2, z_in + 0.1);
+        cube2(xa + dx*1.2, xa - dx*6, ya, ya + dy*1.2, z_in - 2, z_in + 0.1);
+    }
+}
+
+function btn_z() = (split_z + z_in)/2;
+module button_cuts() {
+    s = btn_side; yo = s*out_y/2; yt = yo - s*btn_thin; h = btn_body/2 + fit/2; bz = btn_z();
+    cube2(btn_x - h, btn_x + h, yt, s*pocket_y/2 - s*0.01, bz - h, bz + h);
+    hs = btn_stem_hole/2;
+    cube2(btn_x - hs, btn_x + hs, yo + s, yt - s*0.5, bz - hs, bz + hs);
+}
+module button_holder() {
+    s = btn_side; yo = s*out_y/2; yt = yo - s*btn_thin; h = btn_body/2 + fit/2; bz = btn_z();
+    yin = s*pocket_y/2; ybody = yt - s*btn_body_h; ybar = ybody - s*1.6; ci = 4.0;
+    for (xs = [[btn_x - ci - 1.4, btn_x - ci], [btn_x + ci, btn_x + ci + 1.4]])
+        cube2(xs[0], xs[1], yin, ybar, bz - h, z_in + 0.1);                   // cheeks
+    cube2(btn_x - ci - 1.4, btn_x + ci + 1.4, yin, ybody, bz + h, z_in + 0.1); // floor
+    cube2(btn_x - ci, btn_x + ci, ybody, ybar, bz - 1.2, bz + 1.2);           // backing bar
+}
+
+if (part == "front") front_cap();
+else if (part == "back") translate([0, 0, z_back]) rotate([180, 0, 0]) back_box();
+else if (part == "back_asm") back_box();
+else if (part == "fit_test") {   // quick print: bezel + standoffs + pins, low walls
+    difference() {
+        rbox(out_x, out_y, 0, front_t + 1.5, corner_r);
+        cube2(xi0, xi1, yi0, yi1, front_t, 10);
+        window();
+    }
+    holes_at() {
+        translate([0, 0, front_t - 0.01]) cylinder(d = standoff_d, h = glass_t + 0.01);
+        translate([0, 0, pcb_front - 0.01]) cylinder(d = pin_d, h = pcb_t + pin_tip - 0.5 + 0.01);
+        translate([0, 0, pcb_back + pin_tip - 0.5]) cylinder(d1 = pin_d, d2 = pin_d - 0.8, h = 0.5);
+    }
+}
+else { color("tomato") front_cap(); color("steelblue") back_box(); }
+
+echo(str("Case ", out_x, " x ", out_y, " x ", z_back, " mm; pin d = ", pin_d,
+         " mm; USB-C centre ", z_back - port_z, " mm from back face"));
