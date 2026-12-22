@@ -37,6 +37,7 @@ Two spring clips on the back, with the root at the top (button) edge and the ope
 - Each clip is 9 mm wide and 2 mm thick, with a 2 mm gap to the case.
 - A small ridge near the tip narrows the gap to 0.7 mm to grip the fabric.
 - A flared lip guides the fabric in.
+- All clip edges are rounded to 1 mm (`clip_round`), and the cap has a 1 mm rounded front edge (`front_round`).
 - Change `clip_*` in the .scad to adjust them, or set `clips = false` to remove them.
 - The case is 28.3 mm deep including the clips.
 

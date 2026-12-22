@@ -47,6 +47,7 @@ front_t = 1.6;
 window_pad = 0.6;       // window larger than the active area, per side
 bevel   = 1.0;
 corner_r = 3.0;
+front_round = 1.0;      // rounded front edge of the cap
 pin_d   = 2.25;         // solid locating PIN diameter for the 2.5 mm holes (0.125 per side:
                         // covers the drawing's +-0.1 tolerance and a 0.125 hole offset)
 standoff_d = 4.4;     // kept just clear of the side walls
@@ -82,6 +83,7 @@ clip_top   = 19.0;      // top of the clip (case edge is at out_y/2)
 clip_bot   = -16.0;     // where the spring ends and the flared lip starts
 clip_lip   = 3.5;       // length of the flared lip
 clip_flare = 1.8;       // how far the lip bends away from the case
+clip_round = 1.0;       // edge rounding on the clips
 
 $fn = 48;
 
@@ -106,6 +108,12 @@ module rbox(x, y, z0, z1, r) {
     translate([0, 0, z0]) linear_extrude(z1 - z0)
         offset(r) offset(-r) square([x, y], center = true);
 }
+// box with all edges rounded to r (hull of 8 spheres)
+module rcube(x0, x1, y0, y1, z0, z1, r) {
+    hull() for (x = [min(x0,x1) + r, max(x0,x1) - r], y = [min(y0,y1) + r, max(y0,y1) - r],
+                z = [min(z0,z1) + r, max(z0,z1) - r])
+        translate([x, y, z]) sphere(r = r, $fn = 24);
+}
 module holes_at() {
     for (sx = [-1, 1], sy = [-1, 1]) translate([sx*hole_dx/2, sy*hole_dy/2, 0]) children();
 }
@@ -125,9 +133,21 @@ module window() {
         }
     }
 }
+// cap outline with a rounded front edge (quarter-circle steps, hulled)
+module cap_shell() {
+    hull() {
+        rbox(out_x, out_y, front_round, split_z, corner_r);
+        for (i = [0 : 6]) {
+            a = 90 * i / 6;
+            inset = front_round * (1 - cos(a));
+            z = front_round * (1 - sin(a));
+            rbox(out_x - 2*inset, out_y - 2*inset, z, z + 0.01, corner_r - inset);
+        }
+    }
+}
 module front_cap() {
     difference() {
-        rbox(out_x, out_y, 0, split_z, corner_r);
+        cap_shell();
         cube2(xi0, xi1, yi0, yi1, front_t, split_z + 1);
         window();
     }
@@ -186,20 +206,21 @@ module back_box() {
 module apron_clip(cx) {
     z0 = z_back + clip_gap;               // inner face of the spring
     x0 = cx - clip_w/2; x1 = cx + clip_w/2;
+    r = clip_round;
     // root block, sunk into the back wall
-    cube2(x0, x1, clip_top - clip_root, clip_top, z_back - 0.5, z0 + clip_t);
+    rcube(x0, x1, clip_top - clip_root, clip_top, z_back - 1.5, z0 + clip_t, r);
     // spring strip
-    cube2(x0, x1, clip_bot, clip_top, z0, z0 + clip_t);
+    rcube(x0, x1, clip_bot - r, clip_top, z0, z0 + clip_t, r);
     // flared lip: guides the fabric in
     hull() {
-        cube2(x0, x1, clip_bot - 0.01, clip_bot, z0, z0 + clip_t);
-        cube2(x0, x1, clip_bot - clip_lip, clip_bot - clip_lip + 0.01, z0 + clip_flare, z0 + clip_flare + clip_t);
+        rcube(x0, x1, clip_bot - 2*r, clip_bot, z0, z0 + clip_t, r);
+        rcube(x0, x1, clip_bot - clip_lip, clip_bot - clip_lip + 2*r, z0 + clip_flare, z0 + clip_flare + clip_t, r);
     }
     // grip ridge on the inside, near the tip
-    translate([x0, clip_bot + 4, z0 + 0.01]) rotate([0, 90, 0])
+    translate([x0 + 0.6, clip_bot + 4, z0 + 0.01]) rotate([0, 90, 0])
         intersection() {
-            cylinder(r = clip_bump, h = clip_w, $fn = 32);
-            translate([0, -clip_bump, 0]) cube([clip_bump, 2*clip_bump, clip_w]);
+            cylinder(r = clip_bump, h = clip_w - 1.2, $fn = 32);
+            translate([0, -clip_bump, 0]) cube([clip_bump, 2*clip_bump, clip_w - 1.2]);
         }
 }
 
@@ -249,7 +270,7 @@ module button_holder() {
 }
 
 if (part == "front") front_cap();
-else if (part == "back") translate([0, 0, z_back]) rotate([180, 0, 0]) back_box();
+else if (part == "back") translate([0, 0, z_back + (clips ? clip_gap + clip_t + clip_flare : 0)]) rotate([180, 0, 0]) back_box();
 else if (part == "back_asm") back_box();
 else if (part == "fit_test") {   // quick print: bezel + standoffs + pins, low walls
     difference() {
