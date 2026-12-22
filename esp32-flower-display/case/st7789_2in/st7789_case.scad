@@ -68,6 +68,21 @@ btn_x = 20;             // button position along X (over the board, clear of the
 btn_side = 1;           // +1 = +Y long wall, -1 = -Y
 btn_body = 6.0; btn_body_h = 3.5; btn_stem_hole = 4.2; btn_thin = 1.6;
 
+/* ================= apron clips ================= */
+// Two spring clips on the back, root at the top (button) edge, open at the
+// bottom: the case slides down over an apron's top edge or pocket hem.
+clips      = true;
+clip_x     = 18;        // clip centres at +-clip_x
+clip_w     = 9;         // clip width
+clip_t     = 2.0;       // spring thickness (PLA strain ~0.6% for a 1.4 mm opening)
+clip_gap   = 2.0;       // gap between spring and case back
+clip_bump  = 1.3;       // grip ridge height (leaves 0.7 mm at the ridge)
+clip_root  = 5;         // length of the solid root block
+clip_top   = 19.0;      // top of the clip (case edge is at out_y/2)
+clip_bot   = -16.0;     // where the spring ends and the flared lip starts
+clip_lip   = 3.5;       // length of the flared lip
+clip_flare = 1.8;       // how far the lip bends away from the case
+
 $fn = 48;
 
 /* ================= derived ================= */
@@ -165,6 +180,27 @@ module back_box() {
     cradle();
     battery_fence();
     button_holder();
+    if (clips) for (sx = [-1, 1]) apron_clip(sx*clip_x);
+}
+
+module apron_clip(cx) {
+    z0 = z_back + clip_gap;               // inner face of the spring
+    x0 = cx - clip_w/2; x1 = cx + clip_w/2;
+    // root block, sunk into the back wall
+    cube2(x0, x1, clip_top - clip_root, clip_top, z_back - 0.5, z0 + clip_t);
+    // spring strip
+    cube2(x0, x1, clip_bot, clip_top, z0, z0 + clip_t);
+    // flared lip: guides the fabric in
+    hull() {
+        cube2(x0, x1, clip_bot - 0.01, clip_bot, z0, z0 + clip_t);
+        cube2(x0, x1, clip_bot - clip_lip, clip_bot - clip_lip + 0.01, z0 + clip_flare, z0 + clip_flare + clip_t);
+    }
+    // grip ridge on the inside, near the tip
+    translate([x0, clip_bot + 4, z0 + 0.01]) rotate([0, 90, 0])
+        intersection() {
+            cylinder(r = clip_bump, h = clip_w, $fn = 32);
+            translate([0, -clip_bump, 0]) cube([clip_bump, 2*clip_bump, clip_w]);
+        }
 }
 
 module pillar(sx, sy) {
@@ -229,5 +265,5 @@ else if (part == "fit_test") {   // quick print: bezel + standoffs + pins, low w
 }
 else { color("tomato") front_cap(); color("steelblue") back_box(); }
 
-echo(str("Case ", out_x, " x ", out_y, " x ", z_back, " mm; pin d = ", pin_d,
+echo(str("Case ", out_x, " x ", out_y, " x ", z_back, " mm (", z_back + (clips ? clip_gap + clip_t + clip_flare : 0), " with clips); pin d = ", pin_d,
          " mm; USB-C centre ", z_back - port_z, " mm from back face"));

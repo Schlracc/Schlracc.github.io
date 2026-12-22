@@ -5,7 +5,8 @@ Two printed parts, made from `st7789_case.scad`:
 | File | What it is | Print |
 | --- | --- | --- |
 | `front_cap.stl` | Bezel and window. Four solid ⌀2.25 mm locating pins go through the module's mounting holes. | Face down, no supports |
-| `back_box.stl` | Push-fit box. Corner pillars clamp the PCB and take the pin tips. Has an ESP32 cradle with a USB-C hole, a battery bay and a 6x6 button holder. | Back down, no supports |
+| `back_box.stl` | Push-fit box. Corner pillars clamp the PCB and take the pin tips. Has an ESP32 cradle with a USB-C hole, a battery bay, a 6x6 button holder and two apron clips. | Standing on the end opposite the USB-C hole, with supports |
+| `2in_display_case_apron_clips.3mf` | Both parts on one plate, ready for Bambu Studio / OrcaSlicer / PrusaSlicer. The cap prints face down. The box stands on its end so the clip springs are printed along their length, with tree supports for a few small inside ledges. | |
 | `fit_test.stl` | Low bezel with standoffs and pins only (~10 min). Print this first to check the pins and the window. | Face down |
 
 The case is 66.6 x 41.85 x 22.5 mm.
@@ -28,6 +29,16 @@ and spec sheet:
 | Header | Rear side, pin row 2.8 from the short edge. Glass front to pin tips is 12.10 max. |
 
 Other "2.0 inch SPI" modules are not the same board. For example, LCDwiki's MSP2008 has ⌀2.0 holes 2.5 mm from the edges. **Check your holes with calipers** before the final print. If they differ, change `hole_d`, `pin_d`, `hole_dx` and `hole_dy`.
+
+## Apron clips
+
+Two spring clips on the back, with the root at the top (button) edge and the open end at the bottom. Slide the case down over an apron's top edge or pocket hem.
+
+- Each clip is 9 mm wide and 2 mm thick, with a 2 mm gap to the case.
+- A small ridge near the tip narrows the gap to 0.7 mm to grip the fabric.
+- A flared lip guides the fabric in.
+- Change `clip_*` in the .scad to adjust them, or set `clips = false` to remove them.
+- The case is 28.3 mm deep including the clips.
 
 ## Electronics
 
