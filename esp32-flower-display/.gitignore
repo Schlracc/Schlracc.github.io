@@ -3,3 +3,4 @@ dev/preview
 dev/preview.exe
 __pycache__/
 *.png
+dev/web/
