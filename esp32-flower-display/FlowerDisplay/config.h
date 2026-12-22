@@ -52,3 +52,6 @@
 
 // ---- Animation --------------------------------------------------------------
 #define FRAME_MS       80         // ~12 fps
+
+// Button events (here, not in the .ino, so Arduino's auto-prototypes can see it)
+enum BtnEvent { NONE, SHORT_PRESS, LONG_PRESS };

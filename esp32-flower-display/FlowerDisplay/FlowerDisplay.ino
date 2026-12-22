@@ -95,7 +95,6 @@ void flashMessage(const char* msg) {
 }
 
 // ------------------------------------------------------------- button ----
-enum BtnEvent { NONE, SHORT_PRESS, LONG_PRESS };
 
 BtnEvent readButton() {
   static bool stable = HIGH, lastRead = HIGH, longFired = false;
