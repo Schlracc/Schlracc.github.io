@@ -112,7 +112,10 @@ pcb_front = front_t + glass_t;
 pcb_back  = pcb_front + pcb_t;
 split_z   = pcb_back + cap_extra;              // cap ends / box begins
 // everything behind the header tips (battery & board sit on the back wall)
-z_in   = max(pcb_back + header_depth + 0.8 + battery[2], split_z + 8);
+// why: user asked for ~4 mm less space between the screen and the battery
+cavity_trim = 4.0;
+z_in   = max(pcb_back + header_depth + 0.8 + battery[2] - cavity_trim,
+             split_z + btn_body + fit + 0.1);   // the 6x6 switch must still fit in the box
 z_back = z_in + 2.0;
 port_z = z_in - standoff - board_t - port_h/2;
 xi1 = pocket_x/2; xi0 = -pocket_x/2; yi1 = pocket_y/2; yi0 = -pocket_y/2;

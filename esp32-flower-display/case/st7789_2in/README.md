@@ -54,4 +54,5 @@ Two spring clips on the back, with the root at the top (button) edge and the ope
 - **0.4 mm nozzle:** walls are multiples of 0.4 mm. The case wall is 2.0, the front 1.6, the lip and battery fence 1.2, and the button cheeks and cradle 1.6. The clips are 8.8 × 2.0.
 - **Flush USB-C:** the receptacle face sits flush with the outside wall, in a slot just big enough for it. The board end tucks into a hidden pocket, which leaves a 0.8 mm skin. Check `port_overhang` (1.0 mm assumed) with calipers.
 - **Window:** opened 2 mm further on the end away from the header (`window_extra_far`), to show a strip of the panel's dark border.
+- **Shallower:** the cavity is 4 mm shallower (`cavity_trim`). The case is 18.5 mm deep, or 24.3 mm with the clips. The header pins end 2.8 mm from the back wall, so solder the wires straight on and bend them flat; Dupont plugs won't fit.
 - **Button:** the backing bar is gone, so the switch drops straight in. Glue it from the top edge.
