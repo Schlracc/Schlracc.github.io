@@ -42,12 +42,23 @@ header_depth = 8.7;     // how far header pins stick out of the PCB back (0 if r
 
 /* ================= case ================= */
 fit     = 0.30;         // clearance around PCB / parts
-wall    = 2.0;
+// why: user prints with a 0.4 mm nozzle; keep every wall a multiple of 0.4
+line_w  = 0.4;
+wall    = 2.0;          // 5 lines
 front_t = 1.6;
 window_pad = 0.6;       // window larger than the active area, per side
+// why: user asked to open the window ~2 mm on the side away from the header
+// to show a strip of the panel border (it looks cool)
+window_extra_far = 2.0; // extra window opening on the end away from the header
 bevel   = 1.0;
 corner_r = 3.0;
-front_round = 1.0;      // rounded front edge of the cap
+front_round = 1.0;      // rounded front edge of the cap (facets = false)
+// why: user asked for a faceted, cut-stone look instead of rounded edges
+facets   = true;        // flat 45-degree facet cuts on every edge and corner
+corner_c = 1.6;         // vertical corner cut (keeps 1.6 mm = 4 lines of wall at the corner)
+front_c  = 1.2;         // facet around the front face
+back_c   = 1.2;         // facet around the back face
+usb_c    = 1.0;         // corner cuts on the USB-C slot (still clears the rounded receptacle)
 pin_d   = 2.25;         // solid locating PIN diameter for the 2.5 mm holes (0.125 per side:
                         // covers the drawing's +-0.1 tolerance and a 0.125 hole offset)
 standoff_d = 4.4;     // kept just clear of the side walls
@@ -63,8 +74,13 @@ port_h  = 3.3;   port_overhang = 1.0;              // USB-C receptacle
 standoff = 2.0;                                    // back wall to board
 battery = [30, 30, 6];                             // 603030 LiPo (~600 mAh). Max about 31 x 31 here:
                                                    // the -X corner pillars limit the length
-usb_hole = [12.5, 7.0];
-usb_thin = 1.2;
+usb_flush = true;       // true: the USB-C receptacle face sits flush with the outside
+                        // wall, in a clean rounded slot (the board end tucks into a
+                        // hidden pocket in the wall). false: the older recessed hole.
+usb_rcpt = [8.94, 3.26];// USB-C receptacle outline (w x h)
+usb_slot_fit = 0.25;    // clearance per side around the receptacle
+usb_hole = [12.5, 7.0]; // only used when usb_flush = false
+usb_thin = 1.2;         // only used when usb_flush = false
 btn_x = 20;             // button position along X (over the board, clear of the battery)
 btn_side = 1;           // +1 = +Y long wall, -1 = -Y
 btn_body = 6.0; btn_body_h = 3.5; btn_stem_hole = 4.2; btn_thin = 1.6;
@@ -74,7 +90,7 @@ btn_body = 6.0; btn_body_h = 3.5; btn_stem_hole = 4.2; btn_thin = 1.6;
 // bottom: the case slides down over an apron's top edge or pocket hem.
 clips      = true;
 clip_x     = 18;        // clip centres at +-clip_x
-clip_w     = 9;         // clip width
+clip_w     = 8.8;       // clip width (22 lines)
 clip_t     = 2.0;       // spring thickness (PLA strain ~0.6% for a 1.4 mm opening)
 clip_gap   = 2.0;       // gap between spring and case back
 clip_bump  = 1.3;       // grip ridge height (leaves 0.7 mm at the ridge)
@@ -100,17 +116,36 @@ z_in   = max(pcb_back + header_depth + 0.8 + battery[2], split_z + 8);
 z_back = z_in + 2.0;
 port_z = z_in - standoff - board_t - port_h/2;
 xi1 = pocket_x/2; xi0 = -pocket_x/2; yi1 = pocket_y/2; yi0 = -pocket_y/2;
-bx1 = xi1 - 0.01;
+bx1 = xi1 - 0.01 + (usb_flush ? wall : 0);   // receptacle face (flush: = outer wall)
 bx0 = bx1 - board_l - port_overhang - fit;
 by0 = -board_w/2 - fit; by1 = board_w/2 + fit;
 
+cr = facets ? corner_c : corner_r;
+// rectangle with its four corners cut flat (legs c)
+module oct2(x, y, c) {
+    polygon([[-x/2 + c, -y/2], [x/2 - c, -y/2], [x/2, -y/2 + c], [x/2, y/2 - c],
+             [x/2 - c, y/2], [-x/2 + c, y/2], [-x/2, y/2 - c], [-x/2, -y/2 + c]]);
+}
 module rbox(x, y, z0, z1, r) {
     translate([0, 0, z0]) linear_extrude(z1 - z0)
-        offset(r) offset(-r) square([x, y], center = true);
+        if (facets) oct2(x, y, r); else offset(r) offset(-r) square([x, y], center = true);
+}
+// thin slab of the faceted outline, inset by d (for hulling a facet)
+module oslab(z, d) {
+    translate([0, 0, z]) linear_extrude(0.01) offset(delta = -d) oct2(out_x, out_y, cr);
 }
 // box with all edges rounded to r (hull of 8 spheres)
 module rcube(x0, x1, y0, y1, z0, z1, r) {
-    hull() for (x = [min(x0,x1) + r, max(x0,x1) - r], y = [min(y0,y1) + r, max(y0,y1) - r],
+    if (facets) {
+        // all 12 edges cut flat at 45 degrees
+        a0 = min(x0,x1); a1 = max(x0,x1); b0 = min(y0,y1); b1 = max(y0,y1); c0 = min(z0,z1); c1 = max(z0,z1);
+        e = 0.01;   // keeps a block from collapsing to zero thickness
+        hull() {
+            cube2(a0 + r, max(a0 + r + e, a1 - r), b0 + r, max(b0 + r + e, b1 - r), c0, c1);
+            cube2(a0 + r, max(a0 + r + e, a1 - r), b0, b1, c0 + r, max(c0 + r + e, c1 - r));
+            cube2(a0, a1, b0 + r, max(b0 + r + e, b1 - r), c0 + r, max(c0 + r + e, c1 - r));
+        }
+    } else hull() for (x = [min(x0,x1) + r, max(x0,x1) - r], y = [min(y0,y1) + r, max(y0,y1) - r],
                 z = [min(z0,z1) + r, max(z0,z1) - r])
         translate([x, y, z]) sphere(r = r, $fn = 24);
 }
@@ -125,17 +160,22 @@ module cube2(x0, x1, y0, y1, z0, z1) {
 /* ---------------- front cap ---------------- */
 module window() {
     wx = aa_x + 2*window_pad; wy = aa_y + 2*window_pad;
+    e = window_extra_far;
+    x0 = -wx/2 - (header_side > 0 ? e : 0); x1 = wx/2 + (header_side < 0 ? e : 0);
     translate([aa_off_x, aa_off_y, 0]) {
-        cube2(-wx/2, wx/2, -wy/2, wy/2, -1, front_t + 1);
+        cube2(x0, x1, -wy/2, wy/2, -1, front_t + 1);
         hull() {
-            cube2(-wx/2, wx/2, -wy/2, wy/2, bevel - 0.01, bevel);
-            cube2(-wx/2-bevel, wx/2+bevel, -wy/2-bevel, wy/2+bevel, -0.01, 0);
+            cube2(x0, x1, -wy/2, wy/2, bevel - 0.01, bevel);
+            cube2(x0-bevel, x1+bevel, -wy/2-bevel, wy/2+bevel, -0.01, 0);
         }
     }
 }
 // cap outline with a rounded front edge (quarter-circle steps, hulled)
 module cap_shell() {
-    hull() {
+    if (facets) hull() {
+        rbox(out_x, out_y, front_c, split_z, cr);
+        oslab(0, front_c);
+    } else hull() {
         rbox(out_x, out_y, front_round, split_z, corner_r);
         for (i = [0 : 6]) {
             a = 90 * i / 6;
@@ -166,8 +206,9 @@ module back_box() {
         union() {
             // shell with chamfered back edge
             hull() {
-                rbox(out_x, out_y, split_z, z_back - 1, corner_r);
-                rbox(out_x - 2, out_y - 2, z_back - 0.01, z_back, corner_r - 1);
+                rbox(out_x, out_y, split_z, z_back - (facets ? back_c : 1), cr);
+                if (facets) oslab(z_back - 0.01, back_c);
+                else rbox(out_x - 2, out_y - 2, z_back - 0.01, z_back, corner_r - 1);
             }
             // friction lip into the cap, stopping clear of the header body
             rbox(lx, ly, split_z - lip_len, split_z + 0.01, 0.5);
@@ -175,10 +216,23 @@ module back_box() {
         // inside: under the lip, then full pocket
         rbox(lx - 2*lip_t, ly - 2*lip_t, split_z - lip_len - 1, split_z + 0.5, 0.5);
         cube2(xi0, xi1, yi0, yi1, split_z, z_in);
-        // USB-C hole + thinned wall from outside
-        cube2(xi1 - 1, out_x/2 + 1, -usb_hole[0]/2, usb_hole[0]/2, port_z - usb_hole[1]/2, port_z + usb_hole[1]/2);
-        cube2(out_x/2 - (wall - usb_thin), out_x/2 + 1, -usb_hole[0]/2 - 1.2, usb_hole[0]/2 + 1.2,
-              port_z - usb_hole[1]/2 - 1.2, port_z + usb_hole[1]/2 + 1.2);
+        if (usb_flush) {
+            // clean rounded slot, just the receptacle outline plus clearance
+            sw = usb_rcpt[0] + 2*usb_slot_fit; sh = usb_rcpt[1] + 2*usb_slot_fit;
+            translate([xi1 - 1, 0, port_z]) rotate([0, 90, 0])
+                linear_extrude(out_x/2 - xi1 + 2)
+                    if (facets) oct2(sh, sw, usb_c);   // local x = height, y = width
+                    else hull() for (sy = [-1, 1]) translate([0, sy*(sw - sh)/2]) circle(d = sh);
+            // hidden pocket: the board end (and its boot/reset buttons) tuck into the wall
+            pf = z_in - standoff - board_t;
+            // leaves a 0.8 mm (2-line) skin around the slot
+            cube2(xi1 - 1, out_x/2 - 2*line_w, by0, by1,
+                  pf - port_h - 0.2, z_in - standoff + 0.3);
+        } else {
+            cube2(xi1 - 1, out_x/2 + 1, -usb_hole[0]/2, usb_hole[0]/2, port_z - usb_hole[1]/2, port_z + usb_hole[1]/2);
+            cube2(out_x/2 - (wall - usb_thin), out_x/2 + 1, -usb_hole[0]/2 - 1.2, usb_hole[0]/2 + 1.2,
+                  port_z - usb_hole[1]/2 - 1.2, port_z + usb_hole[1]/2 + 1.2);
+        }
         button_cuts();
     }
     // clamp pillars: press the PCB onto the standoffs, receive the pin tips
@@ -219,7 +273,7 @@ module apron_clip(cx) {
     // grip ridge on the inside, near the tip
     translate([x0 + 0.6, clip_bot + 4, z0 + 0.01]) rotate([0, 90, 0])
         intersection() {
-            cylinder(r = clip_bump, h = clip_w - 1.2, $fn = 32);
+            cylinder(r = clip_bump, h = clip_w - 1.2, $fn = facets ? 6 : 32);
             translate([0, -clip_bump, 0]) cube([clip_bump, 2*clip_bump, clip_w - 1.2]);
         }
 }
@@ -234,7 +288,7 @@ module pillar(sx, sy) {
 
 module cradle() {
     pf = z_in - standoff - board_t;        // board front face
-    for (e = [[by0, by0 + 1.5, by0 - 1.6], [by1 - 1.5, by1, by1 + 1.6]]) {
+    for (e = [[by0, by0 + 1.6, by0 - 1.6], [by1 - 1.6, by1, by1 + 1.6]]) {
         cube2(bx0, bx1, e[0], e[1], z_in - standoff, z_in + 0.1);           // ledge
         cube2(bx0, bx1, e[2] < e[0] ? e[2] : e[1], e[2] < e[0] ? e[0] : e[2], pf - 1.5, z_in + 0.1);
     }
@@ -263,10 +317,10 @@ module button_cuts() {
 module button_holder() {
     s = btn_side; yo = s*out_y/2; yt = yo - s*btn_thin; h = btn_body/2 + fit/2; bz = btn_z();
     yin = s*pocket_y/2; ybody = yt - s*btn_body_h; ybar = ybody - s*1.6; ci = 4.0;
-    for (xs = [[btn_x - ci - 1.4, btn_x - ci], [btn_x + ci, btn_x + ci + 1.4]])
+    for (xs = [[btn_x - ci - 1.6, btn_x - ci], [btn_x + ci, btn_x + ci + 1.6]])
         cube2(xs[0], xs[1], yin, ybar, bz - h, z_in + 0.1);                   // cheeks
-    cube2(btn_x - ci - 1.4, btn_x + ci + 1.4, yin, ybody, bz + h, z_in + 0.1); // floor
-    cube2(btn_x - ci, btn_x + ci, ybody, ybar, bz - 1.2, bz + 1.2);           // backing bar
+    cube2(btn_x - ci - 1.6, btn_x + ci + 1.6, yin, ybody, bz + h, z_in + 0.1); // floor
+    // why: backing bar removed at the user's request; they glue the switch in from the top edge
 }
 
 if (part == "front") front_cap();
@@ -274,7 +328,7 @@ else if (part == "back") translate([0, 0, z_back + (clips ? clip_gap + clip_t + 
 else if (part == "back_asm") back_box();
 else if (part == "fit_test") {   // quick print: bezel + standoffs + pins, low walls
     difference() {
-        rbox(out_x, out_y, 0, front_t + 1.5, corner_r);
+        rbox(out_x, out_y, 0, front_t + 1.5, cr);
         cube2(xi0, xi1, yi0, yi1, front_t, 10);
         window();
     }

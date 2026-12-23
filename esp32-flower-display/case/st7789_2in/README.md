@@ -47,3 +47,11 @@ Two spring clips on the back, with the root at the top (button) edge and the ope
 - **Battery:** up to about 31 x 31 x 6 mm, for example a 603030 (~600 mAh) LiPo. Stick it down with double-sided tape. It sits behind the header pin tips.
 - **Button:** a 6x6 mm tactile switch. Use a **6x6x7 or taller** one: a 7 mm switch sticks out 1.9 mm, an 8 mm one 2.9 mm. It drops into its holder from the open side, and the legs point inward.
 - **Retention:** the box is a friction fit (`lip_fit`). Add a dot of glue if it's loose, or raise `lip_fit` if it's too tight.
+
+## Latest changes
+
+- **Faceted look:** every outer edge is a flat 45° cut instead of a round, like a cut stone. That covers the vertical corners (`corner_c`), the front and back faces (`front_c`, `back_c`), the clips and the USB-C slot. Set `facets = false` to go back to rounded edges.
+- **0.4 mm nozzle:** walls are multiples of 0.4 mm. The case wall is 2.0, the front 1.6, the lip and battery fence 1.2, and the button cheeks and cradle 1.6. The clips are 8.8 × 2.0.
+- **Flush USB-C:** the receptacle face sits flush with the outside wall, in a slot just big enough for it. The board end tucks into a hidden pocket, which leaves a 0.8 mm skin. Check `port_overhang` (1.0 mm assumed) with calipers.
+- **Window:** opened 2 mm further on the end away from the header (`window_extra_far`), to show a strip of the panel's dark border.
+- **Button:** the backing bar is gone, so the switch drops straight in. Glue it from the top edge.
