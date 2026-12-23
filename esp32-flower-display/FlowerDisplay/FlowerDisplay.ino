@@ -120,7 +120,7 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);
 #if TFT_BL >= 0
   pinMode(TFT_BL, OUTPUT);
-  digitalWrite(TFT_BL, HIGH);
+  analogWrite(TFT_BL, TFT_BRIGHTNESS);
 #endif
   SPI.begin(TFT_SCK, -1, TFT_MOSI, TFT_CS);
   tft.init(240, 320);
