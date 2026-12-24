@@ -63,3 +63,8 @@ Two spring clips on the back, with the root at the top (button) edge and the ope
 ## Alternate 1: screws from the back
 
 `alternate_1/` holds a second version, built with `variant = "alt1"`. It has the same outside size, but the front face has no screw holes. The M3 heat inserts press into the front cap from its mating face (4.0 mm holes, 6.4 mm deep, 3.6 mm of solid front left). Four **M3x10** socket-head screws go in from the back, with their heads recessed 0.5 mm below the back face. The clips are the same as in the main version.
+
+## Both versions: open bays, anchored lip
+
+- The stop behind the XIAO and the battery corner fences are gone (`end_stop`, `battery_fences`). Hold the board and the battery with glue or double-sided tape.
+- The lip now joins the walls through a 45-degree root (`lip_root`). Files from after the back posts were removed until this change had a loose, unattached lip: don't print those. The lip is also open across the button.

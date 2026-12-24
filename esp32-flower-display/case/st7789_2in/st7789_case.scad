@@ -72,6 +72,7 @@ pin_tip  = 4.0;         // pin length beyond the PCB back (lip is notched around
 back_pillars = false;   // old clamp posts in the back box that pressed on the PCB
 lip_t    = 1.2;         // friction lip
 lip_len  = 2.0;          // lip stops 3 mm behind the PCB, clear of the 2.5 mm header body
+lip_root = 1.4;         // height of the 45-degree root that joins the lip to the walls
 lip_fit  = 0.15;        // per side; raise to 0.2-0.25 if the box is hard to push in
 cap_extra = 5.0;        // cap wall height behind the PCB back face (lip goes in here)
 
@@ -255,7 +256,16 @@ module back_box() {
         }
         // inside: under the lip, then full pocket
         rbox(lx - 2*lip_t, ly - 2*lip_t, split_z - lip_len - 1, split_z + 0.5, 0.5);
-        cube2(xi0, xi1, yi0, yi1, split_z, z_in);
+        // why: the lip is narrower than the pocket, so it needs a 45-degree root to join it to the
+        // walls (it used to hang on the corner posts, and floated once those were removed)
+        hull() {
+            rbox(lx - 2*lip_t, ly - 2*lip_t, split_z - 0.01, split_z, 0.5);
+            cube2(xi0, xi1, yi0, yi1, split_z + lip_root, split_z + lip_root + 0.01);
+        }
+        cube2(xi0, xi1, yi0, yi1, split_z + lip_root, z_in);
+        // no lip or root across the switch: it would sit in the switch's space
+        cube2(btn_x - btn_body/2 - fit, btn_x + btn_body/2 + fit, btn_side*(pocket_y/2 - 2.5), btn_side*pocket_y/2,
+              split_z - lip_len - 1, split_z + lip_root + 0.01);
         // the wider end wall: open a bay for the XIAO out to 2 mm from the outside
         cube2(xi1 - 1, out_x/2 - wall, by0, by1, split_z, z_in);
         if (screws && !alt1) screws_at() translate([0, 0, split_z - 0.01]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
@@ -266,6 +276,7 @@ module back_box() {
         }
         // why: user asked to drop the friction lip where the XIAO sits so it slides in and out easily
         cube2(xi1 - lip_t - lip_fit - 0.5, xi1 + 0.5, by0 - 0.4, by1 + 0.4, split_z - lip_len - 1, split_z + 0.01);
+        cube2(xi1 - lip_t - lip_fit - 0.5, xi1, by0 - 0.4, by1 + 0.4, split_z - 1, split_z + lip_root + 0.01);
         // notches in the lip for the longer locating pins
         // why: user flagged the thin (0.6 mm) sliver of lip left outside each round notch as a
         // print failure point, so each notch runs out through the lip as an open slot
@@ -310,7 +321,7 @@ module back_box() {
         translate([sx*hole_dx/2, sy*hole_dy/2, pcb_back - 1]) cylinder(d = pin_d + 0.5, h = pin_tip + 1.5);
     }
     cradle();
-    battery_fence();
+    if (battery_fences) battery_fence();
     button_holder();
     if (clips && !clips_separate) for (sx = [-1, 1]) apron_clip(sx*clip_x);
 }
@@ -357,6 +368,9 @@ module pillar(sx, sy) {
 }
 
 end_stop_gap = 0.6;
+// why: user found the stop behind the XIAO and the battery corner fences made it harder to fit things
+end_stop = false;
+battery_fences = false;
 module cradle() {
     pf = z_in - standoff - board_t;        // board front face
     for (e = [[by0, by0 + 1.6, by0 - 1.6], [by1 - 1.6, by1, by1 + 1.6]]) {
@@ -365,7 +379,7 @@ module cradle() {
     }
     // why: user asked for 0.4-0.8 mm more room to drop the XIAO in; the stop moves back 0.6 mm
     g = end_stop_gap;
-    cube2(bx0 - 1.6 - g, bx0 - g, by0 - 1.6, by1 + 1.6, pf - 1.5, z_in + 0.1);     // end stop
+    if (end_stop) cube2(bx0 - 1.6 - g, bx0 - g, by0 - 1.6, by1 + 1.6, pf - 1.5, z_in + 0.1);     // end stop
 }
 
 module battery_fence() {
