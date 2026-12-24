@@ -147,7 +147,7 @@ b.a{color:var(--acc)}
 <div class="grid">
  <div class="card warn"><h3>This board is an S3</h3><p>When I flashed your board, it reported itself as an <b>ESP32-S3</b>. On the S3 the left column is GPIO 1–6 and 43. "5, 6–10, 20, 21" is the pinout of the <b>XIAO ESP32C3</b>. If you ever swap to a C3, the pins in the code must change.</p></div>
  <div class="card warn"><h3>1000 mAh won't fit the current case</h3><p>The case's battery bay is 30 × 30 × 6 mm, sized for a 500 mAh 603030 cell. A 1000 mAh LiPo is usually about 50 × 34 × 5 mm, which needs the back box reworked: deeper, and the battery fence removed. Measure your cell and I'll resize it.</p></div>
- <div class="card"><h3>Battery</h3><ul><li>Solder red to <b>BAT+</b> and black to <b>BAT−</b> on the underside. Double-check: reversed polarity kills the charger.</li><li>The XIAO charges it from USB-C. The red charge LED is on while charging.</li><li>Its charger is slow (Seeed lists about 50–100 mA), so a flat 1000 mAh cell takes 10–20 h.</li><li>Rough runtime: about 10–15 h at the default brightness. This is an estimate and hasn't been measured.</li><li>There's no battery-level pin on the S3. Measuring it would need a 2-resistor divider to a free pad (D7–D10).</li></ul></div>
+ <div class="card"><h3>Battery</h3><ul><li>Solder red to <b>BAT+</b> and black to <b>BAT−</b> on the underside. Double-check: reversed polarity kills the charger.</li><li>The XIAO charges it from USB-C. The red charge LED is on while charging.</li><li>Its charger is slow (Seeed lists about 50–100 mA), so a flat 1000 mAh cell takes 10–20 h.</li><li>Estimated runtime at brightness 100: about 16 h on 1000 mAh, 8 h on 500 mAh. This is calculated, not measured.</li><li>There's no battery-level pin on the S3. Measuring it would need a 2-resistor divider to a free pad (D7–D10).</li></ul></div>
  <div class="card"><h3>4-pin button</h3><p>The two legs on each long side are joined inside the button. Using <b>diagonal</b> corners always gives you the switch, whichever way you turn it.</p></div>
 </div>
 
@@ -163,7 +163,7 @@ b.a{color:var(--acc)}
 #define TFT_BL     6    // D5
 #define BUTTON_PIN 43   // D6
 #endif
-#define TFT_BRIGHTNESS 200   // 0-255, lower = longer battery life</pre>
+#define TFT_BRIGHTNESS 100   // 0-255, lower = longer battery life</pre>
 <p class="lede" style="margin-top:12px">Short press: next picture. Hold for 0.7 s: slideshow on/off.</p>
 </main>
 <script>{

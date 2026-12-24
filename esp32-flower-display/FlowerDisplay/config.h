@@ -43,14 +43,20 @@
 #define TFT_SPI_HZ     40000000   // drop to 27000000 if you see glitches
 #define TFT_INVERT     1          // most of these modules need inversion; set 0 if colours look like a negative
 #define TFT_SWAP_RB    0          // set 1 if red and blue are swapped
-#define TFT_BRIGHTNESS 200        // backlight 0-255 (PWM); lower = longer battery life
+#define TFT_BRIGHTNESS 100        // backlight 0-255 (PWM); lower = longer battery life
+
+// ---- Power ------------------------------------------------------------------
+#define CPU_MHZ        80         // 80, 160 or 240; 80 is enough and uses the least power
+#define OFF_PRESS_MS   3000       // hold the button this long to turn the tag off; press to turn it on
+#define FRAME_STATS    0          // 1 = print drawing time per frame on the serial port
 
 // ---- Button -----------------------------------------------------------------
 // Wire a small push button between BUTTON_PIN (set above) and GND (internal pull-up used).
 #define LONG_PRESS_MS  700        // hold the button this long to toggle slideshow
 
 //  short press  -> next picture
-//  long press   -> slideshow on/off (auto-advance every SLIDESHOW_MS)
+//  long press   -> slideshow on/off (auto-advance every SLIDESHOW_MS), on release
+//  3 s press    -> off (sleep); the next press turns it back on
 #define SLIDESHOW_MS   20000
 #define START_IN_SLIDESHOW 0
 
@@ -58,4 +64,4 @@
 #define FRAME_MS       80         // ~12 fps
 
 // Button events (here, not in the .ino, so Arduino's auto-prototypes can see it)
-enum BtnEvent { NONE, SHORT_PRESS, LONG_PRESS };
+enum BtnEvent { NONE, SHORT_PRESS, LONG_PRESS, OFF_PRESS };

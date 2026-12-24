@@ -75,7 +75,8 @@ Any ESP32 (classic, S2, S3, C3) works. Just put your board's GPIO numbers in `co
 3. Open `FlowerDisplay/FlowerDisplay.ino`, pick your board + port, Upload.
 
 **Button:** a short press goes to the next picture. Holding it for about 0.7 s turns the
-slideshow on or off (it changes picture every 20 s).
+slideshow on or off when you let go (it changes picture every 20 s). Holding it for 3 s turns
+the tag off, and the next press turns it back on.
 The board remembers the last picture after it loses power.
 
 ## Troubleshooting
