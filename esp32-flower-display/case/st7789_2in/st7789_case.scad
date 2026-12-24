@@ -14,7 +14,7 @@
 //         openscad -D 'part="back"'     -o back_box.stl  st7789_case.scad
 //         openscad -D 'part="fit_test"' -o fit_test.stl  st7789_case.scad
 
-part = "assembly";      // "front" | "back" | "assembly" | "fit_test"
+part = "assembly";      // "front" | "back" | "clip" | "assembly" | "fit_test" (also "back_asm", "clips_asm")
 
 /* ================= display module (GMT020-02) ================= */
 pcb_x   = 62.00;        // PCB length (+-0.2)
@@ -100,6 +100,12 @@ clip_bot   = -16.0;     // where the spring ends and the flared lip starts
 clip_lip   = 3.5;       // length of the flared lip
 clip_flare = 1.8;       // how far the lip bends away from the case
 clip_round = 1.0;       // edge rounding on the clips
+// why: printed as part of the box, the clips forced it to stand on end and the back came out rough.
+// Separate clips let the box print face down (smooth back), and the clips print on their side.
+clips_separate = true;
+clip_pocket    = 1.2;   // depth of the glue pocket in the back (leaves 0.8 mm of wall)
+clip_pocket_fit = 0.15; // clearance around the foot
+clip_foot      = 7;     // length of the foot / root block when separate
 
 $fn = 48;
 
@@ -237,6 +243,7 @@ module back_box() {
                   port_z - usb_hole[1]/2 - 1.2, port_z + usb_hole[1]/2 + 1.2);
         }
         button_cuts();
+        if (clips && clips_separate) clip_pockets();
     }
     // clamp pillars: press the PCB onto the standoffs, receive the pin tips
     // Each pillar is joined to the corner walls. In front of the split it is
@@ -257,15 +264,27 @@ module back_box() {
     cradle();
     battery_fence();
     button_holder();
-    if (clips) for (sx = [-1, 1]) apron_clip(sx*clip_x);
+    if (clips && !clips_separate) for (sx = [-1, 1]) apron_clip(sx*clip_x);
+}
+
+// keyed glue pockets for the separate clips
+module clip_pockets() {
+    f = clip_pocket_fit;
+    for (sx = [-1, 1])
+        cube2(sx*clip_x - clip_w/2 - f, sx*clip_x + clip_w/2 + f,
+              clip_top - clip_foot - f, clip_top + f, z_back - clip_pocket - 0.05, z_back + 1);
 }
 
 module apron_clip(cx) {
     z0 = z_back + clip_gap;               // inner face of the spring
     x0 = cx - clip_w/2; x1 = cx + clip_w/2;
-    r = clip_round;
-    // root block, sunk into the back wall
-    rcube(x0, x1, clip_top - clip_root, clip_top, z_back - 1.5, z0 + clip_t, r);
+    // why: a separate clip prints on its side; a 1 mm cut would leave no flat face on the 2 mm spring
+    r = clips_separate ? 2*line_w/2 : clip_round;
+    // root block: sunk into the back wall, or a foot that glues into a pocket
+    if (clips_separate)
+        rcube(x0, x1, clip_top - clip_foot, clip_top, z_back - clip_pocket, z0 + clip_t, 0.4);
+    else
+        rcube(x0, x1, clip_top - clip_root, clip_top, z_back - 1.5, z0 + clip_t, r);
     // spring strip
     rcube(x0, x1, clip_bot - r, clip_top, z0, z0 + clip_t, r);
     // flared lip: guides the fabric in
@@ -327,7 +346,10 @@ module button_holder() {
 }
 
 if (part == "front") front_cap();
-else if (part == "back") translate([0, 0, z_back + (clips ? clip_gap + clip_t + clip_flare : 0)]) rotate([180, 0, 0]) back_box();
+else if (part == "back") translate([0, 0, z_back + (clips && !clips_separate ? clip_gap + clip_t + clip_flare : 0)]) rotate([180, 0, 0]) back_box();
+else if (part == "clip")      // one clip, lying on its side for printing (make two)
+    translate([0, 0, clip_w/2]) rotate([0, -90, 0]) translate([-clip_x, 0, 0]) apron_clip(clip_x);
+else if (part == "clips_asm") for (sx = [-1, 1]) apron_clip(sx*clip_x);
 else if (part == "back_asm") back_box();
 else if (part == "fit_test") {   // quick print: bezel + standoffs + pins, low walls
     difference() {
@@ -341,7 +363,7 @@ else if (part == "fit_test") {   // quick print: bezel + standoffs + pins, low w
         translate([0, 0, pcb_back + pin_tip - 0.5]) cylinder(d1 = pin_d, d2 = pin_d - 0.8, h = 0.5);
     }
 }
-else { color("tomato") front_cap(); color("steelblue") back_box(); }
+else { color("tomato") front_cap(); color("steelblue") back_box(); if (clips && clips_separate) color("gold") for (sx = [-1, 1]) apron_clip(sx*clip_x); }
 
 echo(str("Case ", out_x, " x ", out_y, " x ", z_back, " mm (", z_back + (clips ? clip_gap + clip_t + clip_flare : 0), " with clips); pin d = ", pin_d,
          " mm; USB-C centre ", z_back - port_z, " mm from back face"));
