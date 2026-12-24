@@ -252,7 +252,12 @@ module back_box() {
         // why: user asked to drop the friction lip where the XIAO sits so it slides in and out easily
         cube2(xi1 - lip_t - lip_fit - 0.5, xi1 + 0.5, by0 - 0.4, by1 + 0.4, split_z - lip_len - 1, split_z + 0.01);
         // notches in the lip for the longer locating pins
-        holes_at() translate([0, 0, pcb_back]) cylinder(d = pin_d + 0.8, h = split_z - pcb_back + 0.5, $fn = 32);
+        // why: user flagged the thin (0.6 mm) sliver of lip left outside each round notch as a
+        // print failure point, so each notch runs out through the lip as an open slot
+        for (sx = [-1, 1], sy = [-1, 1]) hull() {
+            translate([sx*hole_dx/2, sy*hole_dy/2, pcb_back]) cylinder(d = pin_d + 0.8, h = split_z - pcb_back + 0.01, $fn = 32);
+            translate([sx*(xi1 + 0.5), sy*hole_dy/2, pcb_back]) cylinder(d = pin_d + 0.8, h = split_z - pcb_back + 0.01, $fn = 32);
+        }
         if (usb_flush) {
             // clean rounded slot, just the receptacle outline plus clearance
             sw = usb_rcpt[0] + 2*usb_slot_fit; sh = usb_rcpt[1] + 2*usb_slot_fit;
