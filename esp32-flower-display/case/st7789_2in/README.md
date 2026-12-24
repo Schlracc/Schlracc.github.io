@@ -68,3 +68,7 @@ Two spring clips on the back, with the root at the top (button) edge and the ope
 
 - The stop behind the XIAO and the battery corner fences are gone (`end_stop`, `battery_fences`). Hold the board and the battery with glue or double-sided tape.
 - The lip now joins the walls through a 45-degree root (`lip_root`). Files from after the back posts were removed until this change had a loose, unattached lip: don't print those. The lip is also open across the button.
+
+## Both versions: window opened another 2 mm
+
+- `window_extra_far` is now 4.0 mm, so more of the bottom of the screen shows. The two `*_P1P_0.16.3mf` files still have the old window; use the STLs.

@@ -54,7 +54,7 @@ front_t = 1.6;
 window_pad = 0.6;       // window larger than the active area, per side
 // why: user asked to open the window ~2 mm on the side away from the header
 // to show a strip of the panel border (it looks cool)
-window_extra_far = 2.0; // extra window opening on the end away from the header
+window_extra_far = 4.0; // extra window opening on the end away from the header
 bevel   = 1.0;
 corner_r = 3.0;
 front_round = 1.0;      // rounded front edge of the cap (facets = false)
