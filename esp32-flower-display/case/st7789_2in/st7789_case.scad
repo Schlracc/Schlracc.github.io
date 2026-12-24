@@ -62,11 +62,24 @@ usb_c    = 1.0;         // corner cuts on the USB-C slot (still clears the round
 pin_d   = 2.25;         // solid locating PIN diameter for the 2.5 mm holes (0.125 per side:
                         // covers the drawing's +-0.1 tolerance and a 0.125 hole offset)
 standoff_d = 4.4;     // kept just clear of the side walls
-pin_tip  = 2.0;         // pin length beyond the PCB back (enters the pillar)
+// why: user reported the screen could not seat fully; longer pins, and no clamp posts in the box
+pin_tip  = 4.0;         // pin length beyond the PCB back (lip is notched around the tips)
+back_pillars = false;   // old clamp posts in the back box that pressed on the PCB
 lip_t    = 1.2;         // friction lip
 lip_len  = 2.0;          // lip stops 3 mm behind the PCB, clear of the 2.5 mm header body
 lip_fit  = 0.15;        // per side; raise to 0.2-0.25 if the box is hard to push in
 cap_extra = 5.0;        // cap wall height behind the PCB back face (lip goes in here)
+
+/* ================= M3 screws + heat inserts ================= */
+// why: user wants to hold the case together with M3 screws through the front into
+// heat-set inserts in the back box, one beside each PCB mounting hole.
+screws        = true;
+side_extra    = 6.0;    // extra width on each short end (wall there = 2.0 + 6.0 = 8.0 = 20 lines)
+screw_clear_d = 3.4;    // M3 clearance through the front cap
+screw_head_d  = 5.8;    // counterbore for an M3 socket head (5.5 mm)
+screw_head_h  = 3.2;    // head sits flush with the front
+insert_d      = 4.0;    // hole for an M3 x 5.7 mm (4.6 OD) heat insert
+insert_depth  = 6.4;    // leaves 2.1 mm behind the insert
 
 /* ================= electronics ================= */
 board_l = 21.0;  board_w = 17.8;  board_t = 1.0;   // Seeed XIAO ESP32-S3/C3/C6
@@ -112,7 +125,7 @@ $fn = 48;
 /* ================= derived ================= */
 pocket_x = pcb_x + 2*fit;
 pocket_y = pcb_y + 2*fit;
-out_x = pocket_x + 2*wall;
+out_x = pocket_x + 2*wall + (screws ? 2*side_extra : 0);
 out_y = pocket_y + 2*wall;
 pcb_front = front_t + glass_t;
 pcb_back  = pcb_front + pcb_t;
@@ -125,7 +138,8 @@ z_in   = max(pcb_back + header_depth + 0.8 + battery[2] - cavity_trim,
 z_back = z_in + 2.0;
 port_z = z_in - standoff - board_t - port_h/2;
 xi1 = pocket_x/2; xi0 = -pocket_x/2; yi1 = pocket_y/2; yi0 = -pocket_y/2;
-bx1 = xi1 - 0.01 + (usb_flush ? wall : 0);   // receptacle face (flush: = outer wall)
+bx1 = usb_flush ? out_x/2 - 0.01 : xi1 - 0.01;   // receptacle face (flush: = outer wall)
+screw_x = xi1 + 1.4 + insert_d/2;             // screw centres at (+-screw_x, +-hole_dy/2)
 bx0 = bx1 - board_l - port_overhang - fit;
 by0 = -board_w/2 - fit; by1 = board_w/2 + fit;
 
@@ -157,6 +171,9 @@ module rcube(x0, x1, y0, y1, z0, z1, r) {
     } else hull() for (x = [min(x0,x1) + r, max(x0,x1) - r], y = [min(y0,y1) + r, max(y0,y1) - r],
                 z = [min(z0,z1) + r, max(z0,z1) - r])
         translate([x, y, z]) sphere(r = r, $fn = 24);
+}
+module screws_at() {
+    for (sx = [-1, 1], sy = [-1, 1]) translate([sx*screw_x, sy*hole_dy/2, 0]) children();
 }
 module holes_at() {
     for (sx = [-1, 1], sy = [-1, 1]) translate([sx*hole_dx/2, sy*hole_dy/2, 0]) children();
@@ -199,6 +216,10 @@ module front_cap() {
         cap_shell();
         cube2(xi0, xi1, yi0, yi1, front_t, split_z + 1);
         window();
+        if (screws) screws_at() {
+            translate([0, 0, -1]) cylinder(d = screw_clear_d, h = split_z + 2, $fn = 32);
+            translate([0, 0, -1]) cylinder(d = screw_head_d, h = screw_head_h + 1, $fn = 6*8);
+        }
     }
     holes_at() {
         translate([0, 0, front_t - 0.01]) cylinder(d = standoff_d, h = glass_t + 0.01);
@@ -225,6 +246,11 @@ module back_box() {
         // inside: under the lip, then full pocket
         rbox(lx - 2*lip_t, ly - 2*lip_t, split_z - lip_len - 1, split_z + 0.5, 0.5);
         cube2(xi0, xi1, yi0, yi1, split_z, z_in);
+        // the wider end wall: open a bay for the XIAO out to 2 mm from the outside
+        cube2(xi1 - 1, out_x/2 - wall, by0, by1, split_z, z_in);
+        if (screws) screws_at() translate([0, 0, split_z - 0.01]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
+        // notches in the lip for the longer locating pins
+        holes_at() translate([0, 0, pcb_back]) cylinder(d = pin_d + 0.8, h = split_z - pcb_back + 0.5, $fn = 32);
         if (usb_flush) {
             // clean rounded slot, just the receptacle outline plus clearance
             sw = usb_rcpt[0] + 2*usb_slot_fit; sh = usb_rcpt[1] + 2*usb_slot_fit;
@@ -248,7 +274,7 @@ module back_box() {
     // clamp pillars: press the PCB onto the standoffs, receive the pin tips
     // Each pillar is joined to the corner walls. In front of the split it is
     // trimmed to the lip outline so it slides into the cap without touching it.
-    for (sx = [-1, 1], sy = [-1, 1]) difference() {
+    if (back_pillars) for (sx = [-1, 1], sy = [-1, 1]) difference() {
         union() {
             intersection() {
                 pillar(sx, sy);
