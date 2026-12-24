@@ -308,13 +308,16 @@ module pillar(sx, sy) {
     }
 }
 
+end_stop_gap = 0.6;
 module cradle() {
     pf = z_in - standoff - board_t;        // board front face
     for (e = [[by0, by0 + 1.6, by0 - 1.6], [by1 - 1.6, by1, by1 + 1.6]]) {
         cube2(bx0, bx1, e[0], e[1], z_in - standoff, z_in + 0.1);           // ledge
         cube2(bx0, bx1, e[2] < e[0] ? e[2] : e[1], e[2] < e[0] ? e[0] : e[2], pf - 1.5, z_in + 0.1);
     }
-    cube2(bx0 - 1.6, bx0, by0 - 1.6, by1 + 1.6, pf - 1.5, z_in + 0.1);     // end stop
+    // why: user asked for 0.4-0.8 mm more room to drop the XIAO in; the stop moves back 0.6 mm
+    g = end_stop_gap;
+    cube2(bx0 - 1.6 - g, bx0 - g, by0 - 1.6, by1 + 1.6, pf - 1.5, z_in + 0.1);     // end stop
 }
 
 module battery_fence() {
