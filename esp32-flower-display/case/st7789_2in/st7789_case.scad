@@ -14,6 +14,11 @@
 //         openscad -D 'part="back"'     -o back_box.stl  st7789_case.scad
 //         openscad -D 'part="fit_test"' -o fit_test.stl  st7789_case.scad
 
+// why: user asked for an alternate where the M3 screws go in from the back and the inserts sit
+// in the front cap, so the front face has no screw holes
+variant = "front_screws";   // "front_screws": M3 through the front into inserts in the box
+                            // "alt1": M3 from the back into inserts in the front cap
+alt1 = variant == "alt1";
 part = "assembly";      // "front" | "back" | "clip" | "assembly" | "fit_test" (also "back_asm", "clips_asm")
 
 /* ================= display module (GMT020-02) ================= */
@@ -80,6 +85,9 @@ screw_head_d  = 5.8;    // counterbore for an M3 socket head (5.5 mm)
 screw_head_h  = 3.2;    // head sits flush with the front
 insert_d      = 4.0;    // hole for an M3 x 5.7 mm (4.6 OD) heat insert
 insert_depth  = 6.4;    // leaves 2.1 mm behind the insert
+// alt1 (screws from the back): the insert goes into the cap from its mating face
+cap_insert_depth = 6.4; // leaves 3.6 mm of solid front, so the face shows no mark
+back_screw_len   = 10;  // M3 x 10 socket head: about 5 mm into the insert
 
 /* ================= electronics ================= */
 board_l = 21.0;  board_w = 17.8;  board_t = 1.0;   // Seeed XIAO ESP32-S3/C3/C6
@@ -216,10 +224,12 @@ module front_cap() {
         cap_shell();
         cube2(xi0, xi1, yi0, yi1, front_t, split_z + 1);
         window();
-        if (screws) screws_at() {
+        if (screws && !alt1) screws_at() {
             translate([0, 0, -1]) cylinder(d = screw_clear_d, h = split_z + 2, $fn = 32);
             translate([0, 0, -1]) cylinder(d = screw_head_d, h = screw_head_h + 1, $fn = 6*8);
         }
+        if (screws && alt1) screws_at()
+            translate([0, 0, split_z - cap_insert_depth]) cylinder(d = insert_d, h = cap_insert_depth + 0.01, $fn = 32);
     }
     holes_at() {
         translate([0, 0, front_t - 0.01]) cylinder(d = standoff_d, h = glass_t + 0.01);
@@ -248,7 +258,12 @@ module back_box() {
         cube2(xi0, xi1, yi0, yi1, split_z, z_in);
         // the wider end wall: open a bay for the XIAO out to 2 mm from the outside
         cube2(xi1 - 1, out_x/2 - wall, by0, by1, split_z, z_in);
-        if (screws) screws_at() translate([0, 0, split_z - 0.01]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
+        if (screws && !alt1) screws_at() translate([0, 0, split_z - 0.01]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
+        if (screws && alt1) screws_at() {
+            seat = split_z + back_screw_len - 5.0;   // head seat: leaves 5 mm of thread in the insert
+            translate([0, 0, split_z - 0.01]) cylinder(d = screw_clear_d, h = z_back - split_z + 1, $fn = 32);
+            translate([0, 0, seat]) cylinder(d = screw_head_d, h = z_back - seat + 1, $fn = 6*8);
+        }
         // why: user asked to drop the friction lip where the XIAO sits so it slides in and out easily
         cube2(xi1 - lip_t - lip_fit - 0.5, xi1 + 0.5, by0 - 0.4, by1 + 0.4, split_z - lip_len - 1, split_z + 0.01);
         // notches in the lip for the longer locating pins
