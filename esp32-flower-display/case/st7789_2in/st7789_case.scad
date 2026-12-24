@@ -249,6 +249,8 @@ module back_box() {
         // the wider end wall: open a bay for the XIAO out to 2 mm from the outside
         cube2(xi1 - 1, out_x/2 - wall, by0, by1, split_z, z_in);
         if (screws) screws_at() translate([0, 0, split_z - 0.01]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
+        // why: user asked to drop the friction lip where the XIAO sits so it slides in and out easily
+        cube2(xi1 - lip_t - lip_fit - 0.5, xi1 + 0.5, by0 - 0.4, by1 + 0.4, split_z - lip_len - 1, split_z + 0.01);
         // notches in the lip for the longer locating pins
         holes_at() translate([0, 0, pcb_back]) cylinder(d = pin_d + 0.8, h = split_z - pcb_back + 0.5, $fn = 32);
         if (usb_flush) {
