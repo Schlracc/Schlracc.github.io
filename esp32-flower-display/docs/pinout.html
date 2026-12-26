@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Name tag pinout</title>
-<meta name="claude:search" content="A wiring sheet for a flower name tag: a Seeed XIAO ESP32S3, a 2-inch ST7789 SPI display, a 4-pin tactile button and a 1000 mAh LiPo battery. A diagram shows each wire running straight from the display header to the XIAO's left column, with a connection table, battery notes and the matching firmware pin settings. Like a breadboard wiring diagram or pinout card.">
+<title>Flower name tag wiring</title>
+<meta name="claude:search" content="A wiring diagram for a flower name tag: a Seeed XIAO ESP32S3, a 2-inch ST7789 SPI display, a 4-pin tactile button and a LiPo battery. One drawing shows the display and button wires on the top of the board, a second shows the battery pads on the underside with their polarity, and a third shows two resistors for reading the battery level. Has a connection table and the firmware pins. Like a pinout card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -41,16 +41,16 @@ b.a{color:var(--acc)}
 <body>
 <main>
 <h1>Flower name tag wiring</h1>
-<p class="lede">Seeed XIAO ESP32S3, 2.0" ST7789 display (GMT020-02, 8 pins), one 4-pin tactile button and a 1000 mAh LiPo. The six display signals go to the XIAO's <b>left column in the same order</b> as the display header, so those wires run straight across and never cross.</p>
+<p class="lede">Seeed XIAO ESP32S3, 2.0" ST7789 display (GMT020-02, 8 pins), one 4-pin button and a 3.7 V LiPo battery. The six display signals go to the XIAO's <b>left column in the same order</b> as the display header, so those wires run straight across and never cross.</p>
 
 <figure>
-<svg viewBox="0 0 980 660" role="img" aria-label="Wiring diagram: display pins SCL, SDA, RES, DC, CS and BL run straight across to XIAO pads D0 to D5; GND and VCC loop over the top to the XIAO's GND and 3V3; the button joins D6 and ground; the battery solders to the BAT pads underneath." font-family="Instrument Sans, system-ui, sans-serif">
+<svg viewBox="0 0 980 660" role="img" aria-label="Wiring diagram: display pins SCL, SDA, RES, DC, CS and BL run straight across to XIAO pads D0 to D5; GND and VCC loop over the top to the XIAO's GND and 3V3; the button joins D6 and ground." font-family="Instrument Sans, system-ui, sans-serif">
  <defs>
   <g id="gnd"><line x1="-10" y1="0" x2="10" y2="0" stroke="currentColor" stroke-width="2"/><line x1="-6" y1="5" x2="6" y2="5" stroke="currentColor" stroke-width="2"/><line x1="-2" y1="10" x2="2" y2="10" stroke="currentColor" stroke-width="2"/></g>
  </defs>
  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
   <!-- power: over the top, nested so they don't cross -->
-  <path d="M150 80 H670 V230 H700" stroke="#1a1a1a"/>
+  <path d="M150 80 H670 V230 H700" stroke="#8b939c" stroke-width="10"/><path d="M150 80 H670 V230 H700" stroke="#111"/>
   <path d="M150 130 H460 V100 H645 V280 H700" stroke="#e0352b"/>
   <!-- signals: straight across -->
   <path d="M150 180 H520" stroke="#f2c230"/>
@@ -61,15 +61,15 @@ b.a{color:var(--acc)}
   <path d="M150 430 H520" stroke="#b9b9b9"/>
   <!-- button -->
   <path d="M520 480 H430 V560 H382" stroke="#8a5a32"/>
-  <path d="M318 608 H260 V630" stroke="#1a1a1a"/>
+  <path d="M318 608 H260 V630" stroke="#8b939c" stroke-width="10"/><path d="M318 608 H260 V630" stroke="#111"/>
  </g>
  <use href="#gnd" x="260" y="632"/>
- <text x="276" y="646" font-size="13" fill="currentColor">GND (display GND wire or BAT−)</text>
+ <text x="280" y="648" font-size="14" fill="currentColor">join to the display's GND wire</text>
 
  <!-- display module (back side, header) -->
- <rect x="20" y="40" width="150" height="430" rx="8" fill="#2a2f36"/>
- <text x="40" y="66" font-size="13" fill="#e9e9e9" font-weight="600">2.0" display</text>
- <text x="40" y="460" font-size="12" fill="#aab">header, back side</text>
+ <rect x="20" y="16" width="150" height="460" rx="8" fill="#2a2f36"/>
+ <text x="36" y="42" font-size="15" fill="#e9e9e9" font-weight="600">2.0" display</text>
+ <text x="36" y="465" font-size="13" fill="#aab">header, back side</text>
  <g font-size="14" font-weight="600" fill="#e9e9e9" text-anchor="end">
   <text x="128" y="85">GND</text><text x="128" y="135">VCC</text><text x="128" y="185">SCL</text><text x="128" y="235">SDA</text>
   <text x="128" y="285">RES</text><text x="128" y="335">DC</text><text x="128" y="385">CS</text><text x="128" y="435">BL</text>
@@ -78,11 +78,11 @@ b.a{color:var(--acc)}
 
  <!-- XIAO, chip side up, USB at top -->
  <rect x="582" y="118" width="56" height="34" rx="6" fill="#9aa1a8"/>
- <text x="610" y="112" font-size="12" text-anchor="middle" fill="currentColor">USB-C</text>
- <rect x="490" y="145" width="240" height="370" rx="14" fill="var(--pcb)"/>
- <rect x="550" y="200" width="80" height="120" rx="6" fill="#aeb4ba" opacity=".9"/>
- <text x="590" y="255" font-size="13" text-anchor="middle" fill="#222" font-weight="600">XIAO</text>
- <text x="590" y="273" font-size="12" text-anchor="middle" fill="#222" font-weight="600">ESP32S3</text>
+  <rect x="490" y="145" width="240" height="370" rx="14" fill="var(--pcb)"/>
+ <text x="610" y="138" font-size="13" text-anchor="middle" fill="#111" font-weight="600">USB-C</text>
+ <rect x="570" y="195" width="76" height="120" rx="6" fill="#aeb4ba" opacity=".9"/>
+ <text x="608" y="252" font-size="13" text-anchor="middle" fill="#222" font-weight="600">XIAO</text>
+ <text x="608" y="270" font-size="12" text-anchor="middle" fill="#222" font-weight="600">ESP32S3</text>
  <g fill="var(--pad)">
   <rect x="510" y="170" width="20" height="20" rx="4"/><rect x="510" y="220" width="20" height="20" rx="4"/><rect x="510" y="270" width="20" height="20" rx="4"/><rect x="510" y="320" width="20" height="20" rx="4"/><rect x="510" y="370" width="20" height="20" rx="4"/><rect x="510" y="420" width="20" height="20" rx="4"/><rect x="510" y="470" width="20" height="20" rx="4"/>
   <rect x="690" y="170" width="20" height="20" rx="4"/><rect x="690" y="220" width="20" height="20" rx="4"/><rect x="690" y="270" width="20" height="20" rx="4"/><rect x="690" y="320" width="20" height="20" rx="4"/><rect x="690" y="370" width="20" height="20" rx="4"/><rect x="690" y="420" width="20" height="20" rx="4"/><rect x="690" y="470" width="20" height="20" rx="4"/>
@@ -93,11 +93,11 @@ b.a{color:var(--acc)}
  <g font-size="13" fill="#e9eef4" font-weight="600" text-anchor="end">
   <text x="682" y="185">5V</text><text x="682" y="235">GND</text><text x="682" y="285">3V3</text><text x="682" y="335">D10</text><text x="682" y="385">D9</text><text x="682" y="435">D8</text><text x="682" y="485">D7</text>
  </g>
- <g font-size="12" fill="var(--dim)">
+ <g font-size="14" fill="var(--dim)">
   <text x="740" y="185">not used</text><text x="740" y="235">← display GND</text><text x="740" y="285">← display VCC</text><text x="740" y="335">free</text><text x="740" y="385">free</text><text x="740" y="435">free</text><text x="740" y="485">free</text>
  </g>
- <g font-size="12" fill="currentColor" text-anchor="middle">
-  <text x="335" y="172">GPIO 1</text><text x="335" y="222">GPIO 2</text><text x="335" y="272">GPIO 3</text><text x="335" y="322">GPIO 4</text><text x="335" y="372">GPIO 5</text><text x="335" y="422">GPIO 6</text><text x="470" y="472">GPIO 43</text>
+ <g font-size="14" fill="currentColor" text-anchor="middle">
+  <text x="335" y="172">GPIO 1</text><text x="335" y="222">GPIO 2</text><text x="335" y="272">GPIO 3</text><text x="335" y="322">GPIO 4</text><text x="335" y="372">GPIO 5</text><text x="335" y="422">GPIO 6</text><text x="462" y="470">GPIO 43</text>
  </g>
 
  <!-- 4-pin button -->
@@ -105,22 +105,32 @@ b.a{color:var(--acc)}
  <circle cx="350" cy="577" r="16" fill="#111"/>
  <g fill="#c9c9c9"><rect x="304" y="552" width="14" height="6"/><rect x="382" y="557" width="14" height="6"/><rect x="304" y="604" width="14" height="6"/><rect x="382" y="604" width="14" height="6"/></g>
  <text x="350" y="530" font-size="13" text-anchor="middle" fill="currentColor" font-weight="600">6×6 button</text>
- <text x="410" y="600" font-size="12" fill="var(--dim)">use diagonal legs</text>
+ <text x="410" y="602" font-size="14" fill="var(--dim)">use two legs diagonally opposite</text>
 
- <!-- underside inset with battery -->
- <g transform="translate(790 520)">
-  <text x="0" y="-12" font-size="13" font-weight="600" fill="currentColor">XIAO underside</text>
-  <rect x="0" y="0" width="80" height="110" rx="10" fill="var(--pcb)"/>
-  <rect x="22" y="80" width="14" height="14" rx="3" fill="var(--pad)"/><rect x="46" y="80" width="14" height="14" rx="3" fill="var(--pad)"/>
-  <text x="29" y="74" font-size="11" text-anchor="middle" fill="#e9eef4">+</text><text x="53" y="74" font-size="11" text-anchor="middle" fill="#e9eef4">−</text>
-  <path d="M29 94 V128 H110" stroke="#e0352b" stroke-width="5" fill="none"/>
-  <path d="M53 94 V118 H110" stroke="#1a1a1a" stroke-width="5" fill="none"/>
-  <rect x="110" y="98" width="70" height="40" rx="6" fill="#c9cdd2"/>
-  <text x="145" y="116" font-size="11" text-anchor="middle" fill="#222" font-weight="600">1000 mAh</text>
-  <text x="145" y="130" font-size="11" text-anchor="middle" fill="#222">LiPo 3.7 V</text>
- </g>
 </svg>
 <figcaption>Display header seen from the back, XIAO chip side up with USB-C at the top. The six signal wires are straight, parallel runs. The two power wires go over the top end, nested so they don't cross. Route them behind the board so they don't block the USB-C plug.</figcaption>
+</figure>
+
+<h2>Battery: on the underside, minus is nearer the USB port</h2>
+<figure>
+<svg viewBox="200 0 640 440" role="img" aria-label="Underside of the XIAO with USB-C at the top, so D0 to D6 are on the right. Two battery pads sit just inside D2 and D3. The upper pad, level with D2 and nearer the USB port, is battery minus. The lower pad, level with D3, is battery plus." font-family="Instrument Sans, system-ui, sans-serif">
+ <rect x="456" y="22" width="68" height="34" rx="6" fill="#9aa1a8"/>
+ <rect x="380" y="42" width="220" height="260" rx="14" fill="var(--pcb)"/>
+ <text x="490" y="37" font-size="13" text-anchor="middle" fill="#111" font-weight="600">USB-C</text>
+ <g fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M540 168 V340 H650" stroke="#e0352b"/>
+  <path d="M532 144 H512 V372 H650" stroke="#8b939c" stroke-width="10"/><path d="M532 144 H512 V372 H650" stroke="#000"/>
+ </g>
+ <g fill="var(--pad)" id="pads"></g>
+ <rect x="530" y="137" width="31" height="14" rx="2" fill="#ffe08a" stroke="#fff"/><rect x="530" y="161" width="31" height="14" rx="2" fill="#ffe08a" stroke="#fff"/>
+ <g font-size="15" font-weight="600" fill="#fff" text-anchor="end"><text x="500" y="149">BAT−</text><text x="500" y="173">BAT+</text></g>
+ <g font-size="14" fill="currentColor" id="padn"></g>
+ <rect x="650" y="322" width="150" height="70" rx="8" fill="#c9cdd2"/>
+ <text x="664" y="346" font-size="15" fill="#111" font-weight="600">+ red</text><text x="664" y="378" font-size="15" fill="#111" font-weight="600">− black</text>
+ <text x="725" y="414" font-size="14" text-anchor="middle" fill="currentColor">3.7 V LiPo</text>
+ <text x="372" y="330" font-size="14" text-anchor="middle" fill="var(--dim)">board flipped over</text>
+</svg>
+<figcaption>This is the board <b>turned over</b>, so D0–D6 are now on the right. The minus pad is level with D2 and the plus pad is level with D3. Positions are from Seeed's own board files.</figcaption>
 </figure>
 
 <h2>Every connection</h2>
@@ -137,22 +147,42 @@ b.a{color:var(--acc)}
 <tr><td>Display CS</td><td>D4 (left, 5th)</td><td>5</td><td><span class="sw" style="background:#8a52d6"></span>purple</td><td>chip select</td></tr>
 <tr><td>Display BL</td><td>D5 (left, 6th)</td><td>6</td><td><span class="sw" style="background:#b9b9b9"></span>grey</td><td>backlight (dimmable)</td></tr>
 <tr><td>Button leg A</td><td>D6 (left, 7th)</td><td>43</td><td><span class="sw" style="background:#8a5a32"></span>brown</td><td>button input (pull-up in code)</td></tr>
-<tr><td>Button leg B (diagonal)</td><td>any GND</td><td>–</td><td><span class="sw" style="background:#1a1a1a"></span>black</td><td>splice onto display GND, or BAT−</td></tr>
-<tr><td>Battery red</td><td>BAT+ pad (underside)</td><td>–</td><td><span class="sw" style="background:#e0352b"></span>red</td><td>battery +</td></tr>
-<tr><td>Battery black</td><td>BAT− pad (underside)</td><td>–</td><td><span class="sw" style="background:#1a1a1a"></span>black</td><td>battery −</td></tr>
+<tr><td>Button leg B (diagonal)</td><td>any GND</td><td>–</td><td><span class="sw" style="background:#1a1a1a"></span>black</td><td>join to the display's GND wire</td></tr>
+<tr><td>Battery red</td><td>BAT+ pad (underside, level with D3)</td><td>–</td><td><span class="sw" style="background:#e0352b"></span>red</td><td>battery +</td></tr>
+<tr><td>Battery black</td><td>BAT− pad (underside, level with D2)</td><td>–</td><td><span class="sw" style="background:#1a1a1a"></span>black</td><td>battery −</td></tr>
 </tbody></table>
 </div>
 
 <h2>Before you solder</h2>
 <div class="grid">
- <div class="card warn"><h3>This board is an S3</h3><p>When I flashed your board, it reported itself as an <b>ESP32-S3</b>. On the S3 the left column is GPIO 1–6 and 43. "5, 6–10, 20, 21" is the pinout of the <b>XIAO ESP32C3</b>. If you ever swap to a C3, the pins in the code must change.</p></div>
- <div class="card warn"><h3>1000 mAh won't fit the current case</h3><p>The case's battery bay is 30 × 30 × 6 mm, sized for a 500 mAh 603030 cell. A 1000 mAh LiPo is usually about 50 × 34 × 5 mm, which needs the back box reworked: deeper, and the battery fence removed. Measure your cell and I'll resize it.</p></div>
- <div class="card"><h3>Battery</h3><ul><li>Solder red to <b>BAT+</b> and black to <b>BAT−</b> on the underside. Double-check: reversed polarity kills the charger.</li><li>The XIAO charges it from USB-C. The red charge LED is on while charging.</li><li>Its charger is slow (Seeed lists about 50–100 mA), so a flat 1000 mAh cell takes 10–20 h.</li><li>Estimated runtime at brightness 100: about 16 h on 1000 mAh, 8 h on 500 mAh. This is calculated, not measured.</li><li>There's no battery-level pin on the S3. Measuring it would need a 2-resistor divider to a free pad (D7–D10).</li></ul></div>
- <div class="card"><h3>4-pin button</h3><p>The two legs on each long side are joined inside the button. Using <b>diagonal</b> corners always gives you the switch, whichever way you turn it.</p></div>
+ <div class="card"><h3>Battery wires</h3><ul><li>Don't trust the wire colors on a battery. Check + and − with a multimeter first, because a reversed battery can destroy the board.</li><li>Solder the battery last, one wire at a time, so the two bare ends never touch.</li><li>Use a battery with a built-in protection board, so it can't be drained too far.</li><li>It charges through USB-C at about 50 mA, so allow 10+ hours for 500 mAh and 20+ for 1000 mAh.</li></ul></div>
+ <div class="card"><h3>Battery size</h3><p>The case was designed for a battery up to about <b>31 × 31 × 6 mm</b>, such as a 603030 cell (about 500 mAh). A typical 1000 mAh cell is about 50 × 34 × 5 mm, which is too big. Measure yours before you buy or solder.</p></div>
+ <div class="card"><h3>4-pin button</h3><p>The legs are joined in pairs inside the button. Using <b>diagonal</b> corners always gives you the switch, whichever way you turn it.</p></div>
+ <div class="card"><h3>Screen power</h3><p>The display's VCC goes to <b>3V3</b>, not 5V. The 5V pad has no power when the tag runs on its battery.</p></div>
 </div>
 
+<h2>Optional: read the battery level</h2>
+<p class="lede">The XIAO ESP32S3 can't see its own battery voltage. Two resistors fix that for a few cents. The firmware doesn't read this yet, so the code needs an update too.</p>
+<figure>
+<svg viewBox="0 0 760 210" role="img" aria-label="Battery plus goes through a 220 kilohm resistor to D8, and from D8 through a second 220 kilohm resistor to GND." font-family="Instrument Sans, system-ui, sans-serif">
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M120 60 H380" stroke="#e0352b"/><path d="M380 60 V150" stroke="#2fa35a"/><path d="M380 60 H640" stroke="#808080"/></g>
+ <g fill="#e2c9a0" stroke="#8a6a3a" stroke-width="2"><rect x="205" y="44" width="90" height="32" rx="8"/><rect x="465" y="44" width="90" height="32" rx="8"/></g>
+ <circle cx="380" cy="60" r="9" fill="#2fa35a"/>
+ <g font-size="15" font-weight="600" text-anchor="middle"><text x="250" y="65" fill="#111">220 kΩ</text><text x="510" y="65" fill="#111">220 kΩ</text></g>
+ <g font-size="16" font-weight="600" fill="currentColor"><text x="104" y="66" text-anchor="end">BAT+</text><text x="656" y="66">GND</text><text x="380" y="182" text-anchor="middle">D8 (GPIO 7)</text></g>
+</svg>
+<figcaption>D8 sees half the battery voltage, about 2.1 V when full, which is safe for the pin. The resistors draw about 0.01 mA. Use D8, D9 or D10: D7 can't measure voltage.</figcaption>
+</figure>
+<div class="scroll" style="margin-top:16px"><table class="stack">
+<thead><tr><th>Add-on</th><th>Battery level?</th><th>How it connects</th></tr></thead>
+<tbody>
+<tr><td>Two 220 kΩ resistors</td><td>Yes, a rough percentage</td><td>As drawn above</td></tr>
+<tr><td>Fuel gauge board (MAX17048)</td><td>Yes, the most accurate</td><td>Between the battery and the BAT pads, plus 3V3, GND, SDA to D9 and SCL to D10</td></tr>
+<tr><td>Charger board (TP4056)</td><td>No, only charging or full lights</td><td>Not needed: the XIAO already charges the battery. Don't connect two chargers to one battery.</td></tr>
+</tbody></table></div>
+
 <h2>Firmware pins</h2>
-<p class="lede">Already flashed to your board. These are the lines in <code>esp32-flower-display/FlowerDisplay/config.h</code>:</p>
+<p class="lede">These are the lines in <code>esp32-flower-display/FlowerDisplay/config.h</code>:</p>
 <button class="copy" id="cp">Copy</button>
 <pre id="code">#if defined(ARDUINO_XIAO_ESP32S3)
 #define TFT_SCK    1    // D0
@@ -164,9 +194,12 @@ b.a{color:var(--acc)}
 #define BUTTON_PIN 43   // D6
 #endif
 #define TFT_BRIGHTNESS 100   // 0-255, lower = longer battery life</pre>
-<p class="lede" style="margin-top:12px">Short press: next picture. Hold for 0.7 s: slideshow on/off.</p>
+<p class="lede" style="margin-top:12px">Short press: next picture. Hold for about 1 s, then let go: slideshow on/off. Hold for 3 s: off.</p>
 </main>
 <script>{
+const L=['5V','GND','3V3','D10','D9','D8','D7'];
+document.getElementById('pads').innerHTML=L.map((_,i)=>{const y=78+i*31.5;return `<rect x="384" y="${y-8}" width="22" height="16" rx="3"/><rect x="574" y="${y-8}" width="22" height="16" rx="3"/>`}).join('');
+document.getElementById('padn').innerHTML=L.map((n,i)=>{const y=83+i*31.5;return `<text x="370" y="${y}" text-anchor="end">${n}</text><text x="610" y="${y}">D${i}</text>`}).join('');
 const b=document.getElementById('cp');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)});
 }</script>
