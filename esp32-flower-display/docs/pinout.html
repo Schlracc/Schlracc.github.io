@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flower name tag wiring</title>
-<meta name="claude:search" content="A wiring diagram for a flower name tag: a Seeed XIAO ESP32S3, a 2-inch ST7789 SPI display, a 4-pin tactile button and a LiPo battery. One drawing shows the display and button wires on the top of the board, a second shows the battery pads on the underside with their polarity, and a third shows two resistors for reading the battery level. Has a connection table and the firmware pins. Like a pinout card.">
+<meta name="claude:search" content="A wiring diagram for a flower name tag: a Seeed XIAO ESP32S3, a 2-inch ST7789 SPI display, a 4-pin tactile button and a LiPo battery. One drawing shows the display and button wires on the top of the board and a second shows the battery pads on the underside with their polarity. Has a connection table and the firmware pins. Like a pinout card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -160,26 +160,6 @@ b.a{color:var(--acc)}
  <div class="card"><h3>4-pin button</h3><p>The legs are joined in pairs inside the button. Using <b>diagonal</b> corners always gives you the switch, whichever way you turn it.</p></div>
  <div class="card"><h3>Screen power</h3><p>The display's VCC goes to <b>3V3</b>, not 5V. The 5V pad has no power when the tag runs on its battery.</p></div>
 </div>
-
-<h2>Optional: read the battery level</h2>
-<p class="lede">The XIAO ESP32S3 can't see its own battery voltage. Two resistors fix that for a few cents. The firmware doesn't read this yet, so the code needs an update too.</p>
-<figure>
-<svg viewBox="0 0 760 210" role="img" aria-label="Battery plus goes through a 220 kilohm resistor to D8, and from D8 through a second 220 kilohm resistor to GND." font-family="Instrument Sans, system-ui, sans-serif">
- <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M120 60 H380" stroke="#e0352b"/><path d="M380 60 V150" stroke="#2fa35a"/><path d="M380 60 H640" stroke="#808080"/></g>
- <g fill="#e2c9a0" stroke="#8a6a3a" stroke-width="2"><rect x="205" y="44" width="90" height="32" rx="8"/><rect x="465" y="44" width="90" height="32" rx="8"/></g>
- <circle cx="380" cy="60" r="9" fill="#2fa35a"/>
- <g font-size="15" font-weight="600" text-anchor="middle"><text x="250" y="65" fill="#111">220 kΩ</text><text x="510" y="65" fill="#111">220 kΩ</text></g>
- <g font-size="16" font-weight="600" fill="currentColor"><text x="104" y="66" text-anchor="end">BAT+</text><text x="656" y="66">GND</text><text x="380" y="182" text-anchor="middle">D8 (GPIO 7)</text></g>
-</svg>
-<figcaption>D8 sees half the battery voltage, about 2.1 V when full, which is safe for the pin. The resistors draw about 0.01 mA. Use D8, D9 or D10: D7 can't measure voltage.</figcaption>
-</figure>
-<div class="scroll" style="margin-top:16px"><table class="stack">
-<thead><tr><th>Add-on</th><th>Battery level?</th><th>How it connects</th></tr></thead>
-<tbody>
-<tr><td>Two 220 kΩ resistors</td><td>Yes, a rough percentage</td><td>As drawn above</td></tr>
-<tr><td>Fuel gauge board (MAX17048)</td><td>Yes, the most accurate</td><td>Between the battery and the BAT pads, plus 3V3, GND, SDA to D9 and SCL to D10</td></tr>
-<tr><td>Charger board (TP4056)</td><td>No, only charging or full lights</td><td>Not needed: the XIAO already charges the battery. Don't connect two chargers to one battery.</td></tr>
-</tbody></table></div>
 
 <h2>Firmware pins</h2>
 <p class="lede">These are the lines in <code>esp32-flower-display/FlowerDisplay/config.h</code>:</p>
